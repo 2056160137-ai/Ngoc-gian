@@ -1,0 +1,2636 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Tiên Đồ Vô Tận — Ngọc Giản Nhân Vật</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Noto+Serif:wght@600;700;800&display=swap" rel="stylesheet" />
+<style>
+:root, [data-theme="dark"] {
+  --bg: #080c14;
+  --bg-grad: radial-gradient(circle at 14% 8%, rgba(56,201,159,0.10), transparent 45%),
+             radial-gradient(circle at 86% 14%, rgba(228,188,106,0.11), transparent 45%),
+             linear-gradient(180deg, #080c14 0%, #0d1422 100%);
+  --surface: rgba(18, 26, 41, 0.88);
+  --surface-solid: #121a29;
+  --surface2: rgba(26, 37, 58, 0.84);
+  --surface-hover: rgba(36, 51, 78, 0.94);
+  --header-bg: rgba(9, 14, 24, 0.90);
+  --border: rgba(228, 188, 106, 0.18);
+  --border-strong: rgba(228, 188, 106, 0.48);
+  --text: #eef2f7;
+  --text-soft: #b8c4d6;
+  --muted: #7f8fa6;
+  --gold: #e4bc6a;
+  --gold-bright: #ffe2a1;
+  --gold-bg: rgba(228, 188, 106, 0.13);
+  --jade: #38c99f;
+  --jade-bg: rgba(56, 201, 159, 0.13);
+  --hp: #e85858;
+  --mp: #4aa8ff;
+  --tl: #ebb042;
+  --sl: #ad82ff;
+  --shield: #34d5be;
+  --danger: #f05252;
+  --danger-bg: rgba(240, 82, 82, 0.16);
+  --shadow: 0 14px 36px rgba(0,0,0,0.5);
+  --shadow-sm: 0 4px 14px rgba(0,0,0,0.3);
+  --input-bg: rgba(8, 13, 22, 0.76);
+  --p1: 228, 188, 106;
+  --p2: 56, 201, 159;
+}
+[data-theme="light"] {
+  --bg: #f4efe4;
+  --bg-grad: radial-gradient(circle at 12% 10%, rgba(21,130,100,0.09), transparent 45%),
+             radial-gradient(circle at 88% 12%, rgba(158,109,24,0.10), transparent 45%),
+             linear-gradient(180deg, #f6f1e6 0%, #eae1cf 100%);
+  --surface: rgba(255, 253, 248, 0.93);
+  --surface-solid: #fffdf8;
+  --surface2: rgba(243, 236, 222, 0.92);
+  --surface-hover: rgba(234, 224, 205, 0.96);
+  --header-bg: rgba(252, 248, 240, 0.94);
+  --border: rgba(154, 110, 36, 0.22);
+  --border-strong: rgba(154, 110, 36, 0.52);
+  --text: #1c232b;
+  --text-soft: #434f5c;
+  --muted: #6c7785;
+  --gold: #9e6d18;
+  --gold-bright: #b8801e;
+  --gold-bg: rgba(158, 109, 24, 0.11);
+  --jade: #158264;
+  --jade-bg: rgba(21, 130, 100, 0.11);
+  --hp: #c93838;
+  --mp: #1b6db5;
+  --tl: #bf780c;
+  --sl: #6c43b5;
+  --shield: #0d8c78;
+  --danger: #c62828;
+  --danger-bg: rgba(198, 40, 40, 0.12);
+  --shadow: 0 10px 28px rgba(72, 54, 24, 0.14);
+  --shadow-sm: 0 3px 10px rgba(72, 54, 24, 0.08);
+  --input-bg: rgba(255, 255, 255, 0.94);
+  --p1: 158, 109, 24;
+  --p2: 21, 130, 100;
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body {
+  margin: 0; padding: 0; min-height: 100vh;
+  background: var(--bg); background-image: var(--bg-grad); background-attachment: fixed;
+  color: var(--text); font-family: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+  font-size: 14px; line-height: 1.5; transition: background-color 0.35s ease, color 0.35s ease;
+  overflow-x: hidden;
+}
+.font-serif { font-family: 'Noto Serif', Georgia, serif; }
+#qiCanvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; opacity: 0.72; }
+#appRoot { position: relative; z-index: 1; min-height: 100vh; padding-bottom: 64px; }
+
+@keyframes fadeSlideUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes popIn { 0% { opacity: 0; transform: scale(0.92); } 75% { transform: scale(1.015); } 100% { opacity: 1; transform: scale(1); } }
+@keyframes shimmerSlide { 0% { transform: translateX(-120%); } 100% { transform: translateX(220%); } }
+@keyframes shakeImpact { 0%,100%{transform:translate3d(0,0,0)} 15%{transform:translate3d(-7px,2px,0)} 30%{transform:translate3d(7px,-3px,0)} 45%{transform:translate3d(-5px,2px,0)} 60%{transform:translate3d(5px,-1px,0)} 75%{transform:translate3d(-2px,1px,0)} }
+@keyframes pulseDanger { 0%,100%{box-shadow:0 0 0 0 rgba(240,82,82,0.45)} 50%{box-shadow:0 0 0 6px rgba(240,82,82,0)} }
+@keyframes floatUpFade { 0%{opacity:0;transform:translate(-50%,8px) scale(0.85)} 20%{opacity:1;transform:translate(-50%,-6px) scale(1.08)} 100%{opacity:0;transform:translate(-50%,-62px) scale(0.95)} }
+@keyframes qiRingExpand { 0%{opacity:0.9;transform:translate(-50%,-50%) scale(0.15);border-width:5px} 100%{opacity:0;transform:translate(-50%,-50%) scale(2.8);border-width:1px} }
+@keyframes spinCW { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+@keyframes spinCCW { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
+@keyframes rippleEffect { 0% { transform: scale(0); opacity: 0.45; } 100% { transform: scale(3.6); opacity: 0; } }
+
+.shake-now { animation: shakeImpact 0.46s cubic-bezier(.36,.07,.19,.97) both; }
+.tab-panel { animation: fadeSlideUp 0.28s cubic-bezier(0.22,1,0.36,1); }
+.float-delta { position: fixed; z-index: 9999; pointer-events: none; font-weight: 800; font-size: 16px; text-shadow: 0 2px 10px rgba(0,0,0,0.45); animation: floatUpFade 1.25s cubic-bezier(0.16,1,0.3,1) forwards; white-space: nowrap; }
+.qi-ring-fx { position: fixed; top: 50%; left: 50%; width: 240px; height: 240px; border-radius: 50%; border: 3px solid var(--jade); box-shadow: 0 0 36px var(--jade), inset 0 0 28px var(--gold); pointer-events: none; z-index: 9990; animation: qiRingExpand 1.15s cubic-bezier(0.16,1,0.3,1) forwards; }
+.gold-burst-banner { position: fixed; top: 18%; left: 50%; transform: translateX(-50%); z-index: 9995; padding: 16px 32px; border-radius: 16px; background: linear-gradient(135deg, rgba(22,18,10,0.96), rgba(52,38,14,0.96)); border: 2px solid #f5cf7a; color: #ffe8a8; box-shadow: 0 0 50px rgba(245,207,122,0.65); text-align: center; animation: popIn 0.4s ease; pointer-events: none; }
+
+button {
+  font-family: inherit; cursor: pointer; border: 1px solid var(--border);
+  background: var(--surface2); color: var(--text); border-radius: 10px;
+  padding: 8px 13px; font-size: 13px; font-weight: 600;
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  position: relative; overflow: hidden; user-select: none;
+  transition: transform 0.14s ease, background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+button:hover:not(:disabled) { background: var(--surface-hover); border-color: var(--border-strong); box-shadow: var(--shadow-sm); }
+button:active:not(:disabled) { transform: translateY(1px) scale(0.98); }
+button:disabled { opacity: 0.45; cursor: not-allowed; }
+.btn-gold { background: linear-gradient(135deg, var(--gold), #c69132); color: #141008; border-color: transparent; box-shadow: 0 4px 16px rgba(228,188,106,0.28); }
+[data-theme="light"] .btn-gold { color: #fffdf8; }
+.btn-gold:hover:not(:disabled) { filter: brightness(1.07); }
+.btn-jade { background: linear-gradient(135deg, var(--jade), #1c9874); color: #061b14; border-color: transparent; box-shadow: 0 4px 14px rgba(56,201,159,0.25); }
+[data-theme="light"] .btn-jade { color: #fff; }
+.btn-jade:hover:not(:disabled) { filter: brightness(1.07); }
+.btn-gold::after, .btn-jade::after {
+  content: ''; position: absolute; top: 0; left: 0; width: 45%; height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.28), transparent);
+  transform: skewX(-20deg) translateX(-180%); transition: transform 0.55s ease; pointer-events: none;
+}
+.btn-gold:hover::after, .btn-jade:hover::after { transform: skewX(-20deg) translateX(350%); }
+.btn-danger { background: var(--danger-bg); color: var(--danger); border-color: rgba(240,82,82,0.38); }
+.btn-danger:hover:not(:disabled) { background: var(--danger); color: #fff; }
+.btn-sm { padding: 5px 10px; font-size: 12px; border-radius: 8px; }
+.btn-xs { padding: 3px 7px; font-size: 11px; border-radius: 6px; }
+.btn-icon { width: 36px; height: 36px; padding: 0; }
+.ripple-dot { position: absolute; border-radius: 50%; background: rgba(255,255,255,0.35); width: 28px; height: 28px; pointer-events: none; animation: rippleEffect 0.55s ease-out forwards; }
+
+input, select, textarea {
+  font-family: inherit; font-size: 13.5px; color: var(--text);
+  background: var(--input-bg); border: 1px solid var(--border); border-radius: 9px;
+  padding: 8px 10px; outline: none; width: 100%;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+input:focus, select:focus, textarea:focus { border-color: var(--gold); box-shadow: 0 0 0 3px var(--gold-bg); }
+textarea { resize: vertical; min-height: 60px; }
+label.fl { display: block; font-size: 11px; font-weight: 700; color: var(--muted); margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.4px; }
+
+.container { max-width: 1180px; margin: 0 auto; padding: 14px; }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 15px; padding: 15px; box-shadow: var(--shadow-sm); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); transition: border-color 0.25s ease; }
+.card:hover { border-color: var(--border-strong); }
+.card-title { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 0 0 12px; padding-bottom: 8px; border-bottom: 1px solid var(--border); font-size: 15px; font-weight: 700; color: var(--gold); }
+.grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 14px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px; }
+.grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 10px; }
+.grid-7 { display: grid; grid-template-columns: repeat(7, minmax(0,1fr)); gap: 8px; }
+.stack { display: flex; flex-direction: column; gap: 14px; }
+.row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.between { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+
+@media (max-width: 960px) { .grid-7 { grid-template-columns: repeat(4, minmax(0,1fr)); } .grid-4 { grid-template-columns: repeat(2, minmax(0,1fr)); } .grid-3 { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+@media (max-width: 720px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } .grid-7 { grid-template-columns: repeat(2, minmax(0,1fr)); } .container { padding: 10px; } .card { padding: 13px; } }
+
+.sticky-header { position: sticky; top: 0; z-index: 100; background: var(--header-bg); border-bottom: 1px solid var(--border); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: 0 6px 24px rgba(0,0,0,0.22); }
+.header-inner { max-width: 1180px; margin: 0 auto; padding: 10px 14px 8px; }
+.char-emblem { width: 40px; height: 40px; border-radius: 12px; background: linear-gradient(135deg, var(--gold-bg), var(--jade-bg)); border: 1px solid var(--border-strong); display: flex; align-items: center; justify-content: center; font-weight: 800; color: var(--gold); font-size: 18px; flex-shrink: 0; }
+.badge { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: 999px; font-size: 11.5px; font-weight: 700; background: var(--surface2); border: 1px solid var(--border); color: var(--text-soft); }
+.badge-gold { background: var(--gold-bg); color: var(--gold); border-color: var(--border-strong); }
+.badge-jade { background: var(--jade-bg); color: var(--jade); border-color: rgba(56,201,159,0.35); }
+.badge-danger { background: var(--danger-bg); color: var(--danger); border-color: rgba(240,82,82,0.4); }
+.badge-pulse { animation: pulseDanger 1.8s infinite; }
+
+.res-strip { display: grid; grid-template-columns: repeat(6, minmax(0,1fr)); gap: 7px; margin-top: 8px; }
+@media (max-width: 820px) { .res-strip { grid-template-columns: repeat(3, minmax(0,1fr)); } }
+@media (max-width: 460px) { .res-strip { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+.res-pill { background: var(--surface2); border: 1px solid var(--border); border-radius: 10px; padding: 5px 8px 6px; cursor: pointer; transition: transform 0.14s ease, border-color 0.2s ease; }
+.res-pill:hover { border-color: var(--border-strong); transform: translateY(-1px); }
+.res-pill.depleted { border-color: var(--danger); animation: pulseDanger 2s infinite; }
+.res-pill-top { display: flex; justify-content: space-between; align-items: baseline; font-size: 11px; font-weight: 700; margin-bottom: 4px; }
+.res-bar-track { height: 6px; border-radius: 99px; background: rgba(128,128,128,0.22); overflow: hidden; }
+.res-bar-fill { height: 100%; border-radius: 99px; transition: width 0.45s cubic-bezier(0.22,1,0.36,1); position: relative; overflow: hidden; }
+.res-bar-fill::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.35), transparent); animation: shimmerSlide 3.2s infinite; }
+
+.nav-tabs { display: flex; gap: 6px; margin-top: 9px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
+.nav-tabs::-webkit-scrollbar { display: none; }
+.nav-tab { flex: 1 0 auto; padding: 7px 12px; border-radius: 10px; font-size: 12.5px; font-weight: 700; background: transparent; border: 1px solid transparent; color: var(--text-soft); white-space: nowrap; }
+.nav-tab.active { background: var(--gold-bg); color: var(--gold); border-color: var(--border-strong); box-shadow: inset 0 -2px 0 var(--gold); }
+
+.stat-box { background: var(--surface2); border: 1px solid var(--border); border-radius: 12px; padding: 10px 8px; text-align: center; transition: transform 0.16s ease, border-color 0.2s ease; }
+.stat-box:hover { transform: translateY(-2px); border-color: var(--gold); }
+.stat-mod { font-size: 22px; font-weight: 800; color: var(--gold); line-height: 1.1; margin: 2px 0 4px; }
+.prog-lg { height: 12px; border-radius: 99px; background: rgba(128,128,128,0.2); overflow: hidden; }
+.prog-lg-fill { height: 100%; border-radius: 99px; background: linear-gradient(90deg, var(--jade), var(--gold)); transition: width 0.55s cubic-bezier(0.22,1,0.36,1); position: relative; overflow: hidden; }
+.prog-lg-fill::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.35), transparent); animation: shimmerSlide 2.6s infinite; }
+
+.ae-chip { flex: 1 1 135px; padding: 9px 10px; border-radius: 11px; border: 1px solid var(--border); background: var(--surface2); display: flex; align-items: center; justify-content: space-between; cursor: pointer; transition: all 0.2s ease; }
+.ae-chip.avail { border-color: var(--jade); box-shadow: inset 3px 0 0 var(--jade); }
+.ae-chip.used { opacity: 0.48; text-decoration: line-through; }
+
+.dmg-step { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 6px 10px; border-radius: 8px; background: var(--surface2); font-size: 12.5px; margin-bottom: 5px; border-left: 3px solid var(--border-strong); }
+.dmg-step.crit { border-left-color: var(--gold); background: var(--gold-bg); }
+.dmg-step.danger { border-left-color: var(--danger); background: var(--danger-bg); }
+
+.modal-backdrop { position: fixed; inset: 0; z-index: 500; background: rgba(4,7,13,0.72); backdrop-filter: blur(6px); display: flex; align-items: center; justify-content: center; padding: 14px; animation: fadeSlideUp 0.18s ease; }
+.modal-box { width: 100%; max-width: 560px; max-height: 90vh; overflow-y: auto; background: var(--surface-solid); border: 1px solid var(--border-strong); border-radius: 18px; padding: 18px; box-shadow: var(--shadow); animation: popIn 0.22s ease; }
+
+.dice-stage { position: relative; width: 210px; height: 210px; margin: 6px auto 10px; display: flex; align-items: center; justify-content: center; }
+.dice-svg { width: 100%; height: 100%; filter: drop-shadow(0 0 12px rgba(228,188,106,0.32)); }
+.dice-svg .ring-outer { transform-origin: 105px 105px; animation: spinCW 28s linear infinite; }
+.dice-svg .ring-inner { transform-origin: 105px 105px; animation: spinCCW 18s linear infinite; }
+.dice-stage.rolling .ring-outer { animation: spinCW 0.6s linear infinite; }
+.dice-stage.rolling .ring-inner { animation: spinCCW 0.4s linear infinite; }
+.dice-core-num { position: absolute; font-size: 44px; font-weight: 900; color: var(--gold-bright); pointer-events: none; transition: transform 0.2s ease; }
+[data-theme="light"] .dice-core-num { color: var(--gold); }
+.dice-stage.nat20 .dice-core-num { color: #ffe680; transform: scale(1.22); text-shadow: 0 0 28px #ffbf00; }
+.dice-stage.nat1 .dice-core-num { color: #ff5959; transform: scale(1.1); text-shadow: 0 0 24px #ff2e2e; }
+
+.wizard-steps { display: flex; gap: 6px; margin-bottom: 14px; }
+.wizard-step-dot { flex: 1; padding: 7px 6px; border-radius: 9px; text-align: center; font-size: 11.5px; font-weight: 700; background: var(--surface2); border: 1px solid var(--border); color: var(--muted); }
+.wizard-step-dot.active { background: var(--gold-bg); border-color: var(--gold); color: var(--gold); }
+.wizard-step-dot.done { background: var(--jade-bg); border-color: var(--jade); color: var(--jade); }
+
+#toastWrap { position: fixed; bottom: 16px; right: 16px; z-index: 9998; display: flex; flex-direction: column; gap: 8px; max-width: 340px; pointer-events: none; }
+.toast { background: var(--surface-solid); border: 1px solid var(--border-strong); border-left: 4px solid var(--gold); border-radius: 11px; padding: 10px 14px; box-shadow: var(--shadow); font-size: 13px; font-weight: 600; pointer-events: auto; animation: fadeSlideUp 0.22s ease; }
+.toast.jade { border-left-color: var(--jade); }
+.toast.danger { border-left-color: var(--danger); }
+
+.divider { height: 1px; background: var(--border); margin: 12px 0; }
+.muted { color: var(--muted); font-size: 12px; }
+.pill-check { display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; border-radius: 9px; background: var(--surface2); border: 1px solid var(--border); cursor: pointer; font-size: 12.5px; font-weight: 600; }
+.pill-check input { width: auto; margin: 0; }
+.pill-check.checked { background: var(--gold-bg); border-color: var(--gold); color: var(--gold); }
+.hc-bar { height: 8px; border-radius: 99px; background: linear-gradient(90deg, #d94646 0%, #94a3b8 50%, #34c79a 100%); position: relative; margin: 7px 0; }
+.hc-marker { position: absolute; top: -4px; width: 16px; height: 16px; border-radius: 50%; background: var(--gold-bright); border: 2px solid #121826; transform: translateX(-50%); transition: left 0.35s ease; }
+.item-box { background: var(--surface2); border: 1px solid var(--border); border-radius: 12px; padding: 11px; margin-bottom: 9px; }
+</style>
+</head>
+<body>
+<canvas id="qiCanvas"></canvas>
+<div id="appRoot"></div>
+<div id="modalRoot"></div>
+<div id="toastWrap"></div>
+
+<script>
+// ============================================================
+// 1. HẰNG SỐ & DỮ LIỆU LUẬT TIÊN ĐỒ VÔ TẬN (BƯỚC 1–4 FINAL)
+// ============================================================
+const TV_TICK = 100000000;
+const STATS = [
+  { key:'ld', abbr:'LĐ', name:'Lực Đạo' },
+  { key:'tp', abbr:'TP', name:'Thân Pháp' },
+  { key:'cc', abbr:'CC', name:'Căn Cốt' },
+  { key:'kh', abbr:'KH', name:'Khí Hải' },
+  { key:'nt', abbr:'NT', name:'Ngộ Tính' },
+  { key:'tt', abbr:'TT', name:'Thần Thức' },
+  { key:'tc', abbr:'TC', name:'Tâm Cảnh' }
+];
+const POINT_BUY_COST = { 8:0, 9:1, 10:2, 11:3, 12:4, 13:5, 14:7, 15:9 };
+const STANDARD_ARRAY = [15, 14, 13, 12, 10, 10, 8];
+const PROF_LEVELS = [{label:'Sơ học (+0)',val:0},{label:'Quen tay (+2)',val:2},{label:'Thành thạo (+4)',val:4},{label:'Tinh thông (+6)',val:6}];
+const MAJOR_NAMES = ['Luyện Khí','Trúc Cơ','Kết đan','Nguyên Anh','Hóa Thần'];
+const MAJOR_MEDITATE_RATE = [0.0001, 0.000026, 0.000005, 0.000001, 0.00000025];
+
+const REALMS = [
+  { idx:0,  name:'Luyện Khí tầng 1',   major:0, ms:0,  tvTotal:0,      tvStep:0,      hp:18,  mp:10,  tl:12,  sl:4,   cl:2,  life:120,  speed:9,    move:'Khinh thân', nextDc:10, nextTier:'Tiểu' },
+  { idx:1,  name:'Luyện Khí tầng 2',   major:0, ms:0,  tvTotal:100,    tvStep:100,    hp:20,  mp:12,  tl:13,  sl:5,   cl:2,  life:120,  speed:9,    move:'Khinh thân', nextDc:10, nextTier:'Tiểu' },
+  { idx:2,  name:'Luyện Khí tầng 3',   major:0, ms:0,  tvTotal:250,    tvStep:150,    hp:22,  mp:14,  tl:14,  sl:6,   cl:2,  life:120,  speed:9,    move:'Khinh thân', nextDc:10, nextTier:'Tiểu' },
+  { idx:3,  name:'Luyện Khí tầng 4',   major:0, ms:0,  tvTotal:450,    tvStep:200,    hp:24,  mp:16,  tl:15,  sl:7,   cl:2,  life:120,  speed:9,    move:'Khinh thân', nextDc:12, nextTier:'Trung', focus:'Hoàn thành một chu kỳ đại chu thiên theo công pháp chủ tu.' },
+  { idx:4,  name:'Luyện Khí tầng 5',   major:0, ms:1,  tvTotal:700,    tvStep:250,    hp:26,  mp:18,  tl:16,  sl:8,   cl:3,  life:150,  speed:12,   move:'Khinh thân', nextDc:11, nextTier:'Tiểu' },
+  { idx:5,  name:'Luyện Khí tầng 6',   major:0, ms:1,  tvTotal:1000,   tvStep:300,    hp:28,  mp:20,  tl:17,  sl:9,   cl:3,  life:150,  speed:12,   move:'Khinh thân', nextDc:11, nextTier:'Tiểu' },
+  { idx:6,  name:'Luyện Khí tầng 7',   major:0, ms:1,  tvTotal:1400,   tvStep:400,    hp:30,  mp:22,  tl:18,  sl:10,  cl:3,  life:150,  speed:12,   move:'Khinh thân', nextDc:11, nextTier:'Tiểu' },
+  { idx:7,  name:'Luyện Khí tầng 8',   major:0, ms:1,  tvTotal:1900,   tvStep:500,    hp:32,  mp:24,  tl:19,  sl:11,  cl:3,  life:150,  speed:12,   move:'Khinh thân', nextDc:14, nextTier:'Trung', focus:'Điều hòa kinh mạch và Khí Hải qua một đợt tu luyện chuyên biệt.' },
+  { idx:8,  name:'Luyện Khí tầng 9',   major:0, ms:2,  tvTotal:2500,   tvStep:600,    hp:34,  mp:26,  tl:20,  sl:12,  cl:4,  life:180,  speed:15,   move:'Khinh thân', nextDc:12, nextTier:'Tiểu' },
+  { idx:9,  name:'Luyện Khí tầng 10',  major:0, ms:2,  tvTotal:3200,   tvStep:700,    hp:36,  mp:28,  tl:21,  sl:13,  cl:4,  life:180,  speed:15,   move:'Khinh thân', nextDc:12, nextTier:'Tiểu' },
+  { idx:10, name:'Luyện Khí tầng 11',  major:0, ms:2,  tvTotal:4000,   tvStep:800,    hp:38,  mp:30,  tl:22,  sl:14,  cl:4,  life:180,  speed:15,   move:'Khinh thân', nextDc:12, nextTier:'Tiểu' },
+  { idx:11, name:'Luyện Khí tầng 12',  major:0, ms:2,  tvTotal:4900,   tvStep:900,    hp:40,  mp:32,  tl:23,  sl:15,  cl:4,  life:180,  speed:15,   move:'Khinh thân', nextDc:16, nextTier:'Trung', focus:'Củng cố công pháp chủ tu, chuẩn bị nền tảng đại viên mãn.', cond:'Công pháp chủ tu đạt ít nhất Tiểu thành.', minMastery:30 },
+  { idx:12, name:'Luyện Khí tầng 13',  major:0, ms:3,  tvTotal:5900,   tvStep:1000,   hp:42,  mp:34,  tl:24,  sl:16,  cl:5,  life:200,  speed:18,   move:'Khinh thân', nextDc:18, nextTier:'Đại', majorStats:['kh','cc'], cond:'Kinh mạch & Khí Hải chịu được Trúc Cơ + phương pháp đột phá.' },
+  { idx:13, name:'Trúc Cơ Sơ kỳ',      major:1, ms:8,  tvTotal:8500,   tvStep:2600,   hp:58,  mp:48,  tl:30,  sl:28,  cl:5,  life:300,  speed:30,   move:'Ngự khí',    nextDc:16, nextTier:'Trung', focus:'Củng cố nền móng Trúc Cơ.' },
+  { idx:14, name:'Trúc Cơ Trung kỳ',   major:1, ms:10, tvTotal:13000,  tvStep:4500,   hp:66,  mp:56,  tl:32,  sl:32,  cl:6,  life:350,  speed:36,   move:'Ngự khí',    nextDc:18, nextTier:'Trung', focus:'Hoàn thành một lần vận công toàn chu thiên.' },
+  { idx:15, name:'Trúc Cơ Hậu kỳ',     major:1, ms:12, tvTotal:18500,  tvStep:5500,   hp:74,  mp:64,  tl:34,  sl:36,  cl:7,  life:400,  speed:45,   move:'Ngự khí',    nextDc:20, nextTier:'Trung', focus:'Ổn định nền tảng Trúc Cơ, chuẩn bị kết đan.', cond:'Công pháp chủ tu đạt ít nhất Tiểu thành.', minMastery:30 },
+  { idx:16, name:'Trúc Cơ Đỉnh phong', major:1, ms:14, tvTotal:25000,  tvStep:6500,   hp:82,  mp:72,  tl:36,  sl:40,  cl:8,  life:450,  speed:60,   move:'Ngự khí',    nextDc:20, nextTier:'Đại', majorStats:['kh','tc'], cond:'Nền tảng ổn định, đủ tài nguyên ngưng đan & phương pháp kết đan.' },
+  { idx:17, name:'Kết đan Sơ kỳ',      major:2, ms:22, tvTotal:34000,  tvStep:9000,   hp:110, mp:105, tl:48,  sl:70,  cl:8,  life:600,  speed:90,   move:'Độn quang',  nextDc:18, nextTier:'Trung', focus:'Ổn định đan lực.' },
+  { idx:18, name:'Kết đan Trung kỳ',   major:2, ms:25, tvTotal:47000,  tvStep:13000,  hp:125, mp:120, tl:52,  sl:78,  cl:9,  life:700,  speed:120,  move:'Độn quang',  nextDc:20, nextTier:'Trung', focus:'Vận hành đan lực qua toàn bộ kinh mạch.' },
+  { idx:19, name:'Kết đan Hậu kỳ',     major:2, ms:28, tvTotal:63000,  tvStep:16000,  hp:140, mp:140, tl:56,  sl:88,  cl:10, life:800,  speed:150,  move:'Độn quang',  nextDc:22, nextTier:'Trung', focus:'Củng cố Kết đan và điều khiển đan lực viên mãn.', cond:'Công pháp chủ tu đạt ít nhất Đại thành.', minMastery:60 },
+  { idx:20, name:'Kết đan Đỉnh phong', major:2, ms:31, tvTotal:83000,  tvStep:20000,  hp:160, mp:160, tl:60,  sl:100, cl:11, life:900,  speed:180,  move:'Độn quang',  nextDc:23, nextTier:'Đại', majorStats:['tt','tc'], cond:'Thần hồn đủ sức chịu chuyển hóa & phương pháp ngưng tụ Nguyên Anh.' },
+  { idx:21, name:'Nguyên Anh Sơ kỳ',   major:3, ms:44, tvTotal:110000, tvStep:27000,  hp:210, mp:240, tl:75,  sl:160, cl:11, life:1200, speed:240,  move:'Độn quang',  nextDc:21, nextTier:'Trung', focus:'Ổn định Nguyên Anh.' },
+  { idx:22, name:'Nguyên Anh Trung kỳ',major:3, ms:48, tvTotal:145000, tvStep:35000,  hp:235, mp:275, tl:82,  sl:185, cl:12, life:1400, speed:300,  move:'Độn quang',  nextDc:23, nextTier:'Trung', focus:'Hoàn tất một lần tu luyện thần hồn.' },
+  { idx:23, name:'Nguyên Anh Hậu kỳ',  major:3, ms:52, tvTotal:190000, tvStep:45000,  hp:265, mp:315, tl:90,  sl:215, cl:13, life:1600, speed:360,  move:'Độn quang',  nextDc:25, nextTier:'Trung', focus:'Củng cố Nguyên Anh và thần hồn, chuẩn bị Hóa Thần.', cond:'Công pháp chủ tu đạt ít nhất Đại thành.', minMastery:60 },
+  { idx:24, name:'Nguyên Anh Đỉnh phong',major:3,ms:56,tvTotal:250000,tvStep:60000,  hp:300, mp:360, tl:100, sl:250, cl:14, life:1800, speed:450,  move:'Độn quang',  nextDc:26, nextTier:'Đại', majorStats:['tt','nt'], cond:'Thần Thức & Tâm Cảnh đáp ứng + phương pháp Hóa Thần.' },
+  { idx:25, name:'Hóa Thần Sơ kỳ',     major:4, ms:80, tvTotal:330000, tvStep:80000,  hp:400, mp:500, tl:130, sl:360, cl:14, life:2500, speed:600,  move:'Độn quang',  nextDc:24, nextTier:'Trung', focus:'Ổn định thần thức Hóa Thần.' },
+  { idx:26, name:'Hóa Thần Trung kỳ',  major:4, ms:86, tvTotal:430000, tvStep:100000, hp:450, mp:570, tl:145, sl:410, cl:15, life:3000, speed:750,  move:'Độn quang',  nextDc:26, nextTier:'Trung', focus:'Hoàn thành một lần vận hành thần thức toàn diện.' },
+  { idx:27, name:'Hóa Thần Hậu kỳ',    major:4, ms:92, tvTotal:560000, tvStep:130000, hp:510, mp:650, tl:160, sl:470, cl:16, life:3500, speed:900,  move:'Độn quang',  nextDc:28, nextTier:'Trung', focus:'Củng cố thần thức và lĩnh ngộ quy tắc.', cond:'Công pháp chủ tu đạt Viên mãn.', minMastery:100 },
+  { idx:28, name:'Hóa Thần Đỉnh phong',major:4, ms:98, tvTotal:720000, tvStep:160000, hp:580, mp:750, tl:180, sl:550, cl:17, life:4000, speed:1200, move:'Độn quang',  nextDc:null, nextTier:null }
+];
+
+const SPIRIT_ELEMENTS = ['Kim','Mộc','Thủy','Hỏa','Thổ','Phong','Lôi','Băng'];
+const SPIRIT_ROOT_META = {
+  1:{name:'Thiên linh căn',factor:2.00}, 2:{name:'Song linh căn',factor:1.30},
+  3:{name:'Tam linh căn',factor:0.85},   4:{name:'Tứ linh căn',factor:0.60}, 5:{name:'Ngũ linh căn',factor:0.40}
+};
+const COMPAT_LEVELS = [
+  {key:'high',label:'Tương hợp cao (×1,25)',factor:1.25},
+  {key:'normal',label:'Tương hợp thông thường (×1,00)',factor:1.00},
+  {key:'partial',label:'Tương hợp một phần (×0,75)',factor:0.75},
+  {key:'conflict',label:'Xung khắc (×0,50)',factor:0.50},
+  {key:'impossible',label:'Không thể vận hành (×0,00)',factor:0.00}
+];
+const ENV_LEVELS = [
+  {val:0.5,label:'Linh khí suy kiệt (×0,50)'}, {val:1.0,label:'Linh khí phổ thông (×1,00)'},
+  {val:1.25,label:'Linh khí tốt (×1,25)'},    {val:1.5,label:'Linh khí dồi dào (×1,50)'},
+  {val:2.0,label:'Linh mạch / Động phủ (×2,00)'}, {val:3.0,label:'Linh nhãn / Bí cảnh (×3,00)'}
+];
+const FOUNDATION_TIERS = [
+  {tier:1,name:'Bạc nhược',mod:-2},{tier:2,name:'Bình ổn',mod:-1},
+  {tier:3,name:'Vững chắc',mod:0},{tier:4,name:'Thâm hậu',mod:1},{tier:5,name:'Viên mãn',mod:2}
+];
+const DAO_PATHS = ['Kiếm tu','Thể tu','Pháp tu / Linh lực tu','Thần thức tu','Đan tu','Phù tu','Trận tu','Ma tu','Ngự thú tu'];
+const PROF_LIST = [
+  {key:'dan',name:'Đan sư',res:['hp','mp'],spec:'Tăng hồi phục từ đan dược'},
+  {key:'khi',name:'Luyện Khí sư',res:['hp','tl'],spec:'Tăng năng lực trang bị/pháp khí'},
+  {key:'phu',name:'Phù sư',res:['mp','sl'],spec:'Tăng hiệu quả phù lục'},
+  {key:'tran',name:'Trận pháp sư',res:['mp','sl'],spec:'Tăng hiệu quả trận pháp'},
+  {key:'thuc',name:'Linh thực sư',res:['hp','tl'],spec:'Tăng hiệu quả linh thực'},
+  {key:'thu',name:'Ngự thú sư',res:['tl','sl'],spec:'Tăng năng lực linh thú'},
+  {key:'khoi',name:'Khôi lỗi sư',res:['mp','tl'],spec:'Tăng năng lực khôi lỗi'}
+];
+const GRADE_NAMES = ['Hạ phẩm','Trung phẩm','Thượng phẩm','Cực phẩm'];
+const TIER_NAMES = ['','Nhất giai','Nhị giai','Tam giai','Tứ giai','Ngũ giai'];
+const PROF_BONUS_TABLE = {
+  1:[0.03,0.05,0.07,0.10], 2:[0.08,0.10,0.12,0.15], 3:[0.13,0.15,0.17,0.20],
+  4:[0.18,0.20,0.22,0.25], 5:[0.23,0.25,0.27,0.30]
+};
+const PROF_BASE_THRESHOLDS = [1000, 5000, 12000, 25000];
+const DAMAGE_TYPES = ['Vật lý','Kim','Mộc','Thủy','Hỏa','Thổ','Phong','Lôi','Băng','Thần hồn','Độc tính'];
+const TECH_GROUPS = ['Công kích','Phòng ngự','Thân pháp','Khống chế','Phụ trợ','Cảm tri','Trị liệu','Triệu hoán / Ngự sử'];
+const TECH_MODES = ['Chủ động tức thời','Chủ động duy trì','Bị động thường trực','Kích hoạt theo điều kiện','Thế vận hành'];
+const COST_TIERS = [{key:'none',label:'0%',pct:0},{key:'light',label:'Nhẹ (5%)',pct:0.05},{key:'std',label:'Tiêu chuẩn (10%)',pct:0.10},{key:'high',label:'Cao (20%)',pct:0.20},{key:'max',label:'Cực hạn (30%)',pct:0.30}];
+const STANDARD_CONDITIONS = [
+  {id:'choang',name:'Choáng',effect:'−2 công kích/kỹ năng, mất Reaction',zeroSpeed:false},
+  {id:'ngat',name:'Ngất',effect:'Mất ý thức, TĐC = 0',zeroSpeed:true},
+  {id:'troi_buoc',name:'Trói buộc',effect:'TĐC = 0; phá giải bằng 1d20 + B_LĐ',zeroSpeed:true},
+  {id:'dinh_than',name:'Định thân',effect:'TĐC = 0; khóa di chuyển/thân pháp',zeroSpeed:true},
+  {id:'cam_lang',name:'Câm lặng',effect:'Khóa kỹ thuật cần khẩu quyết',zeroSpeed:false},
+  {id:'phong_an_mp',name:'Phong ấn linh lực',effect:'Khóa kỹ thuật tiêu hao MP',zeroSpeed:false},
+  {id:'mu',name:'Mù',effect:'−4 đòn đánh/kiểm định thị giác',zeroSpeed:false},
+  {id:'mat_hd',name:'Mất khả năng hành động',effect:'Khóa mọi hành động & Reaction, TĐC = 0',zeroSpeed:true}
+];
+const REWARD_TV_TIERS = [
+  {label:'Thành tựu nhỏ (0,25% – 0,50%)',def:0.35},
+  {label:'Nhiệm vụ thông thường (0,50% – 1,50%)',def:1.0},
+  {label:'Nhiệm vụ khó / giao tranh nguy hiểm (1,50% – 3,00%)',def:2.0},
+  {label:'Nhiệm vụ trọng đại (3,00% – 8,00%)',def:5.0},
+  {label:'Cao trào tuyến truyện (8,00% – 15,00%)',def:10.0},
+  {label:'Cơ duyên hiếm (15,00% – 30,00%)',def:20.0},
+  {label:'Đại cơ duyên cấp thế lực / bí cảnh (30,00% – 50,00%)',def:35.0}
+];
+const EQUIP_SLOTS = [
+  {key:'weapon',label:'Vũ khí chính / Pháp bảo công kích'},
+  {key:'armor',label:'Hộ giáp / Pháp bảo phòng hộ'},
+  {key:'acc1',label:'Phụ kiện 1'},
+  {key:'acc2',label:'Phụ kiện 2'},
+  {key:'aux',label:'Pháp bảo phụ trợ'}
+];
+const ITEM_GROUPS = ['Bổ dưỡng','Trị liệu','Hỗ trợ','Tu luyện','Công kích – Khống chế','Độc dược','Nguyên liệu / Khác'];
+
+// ============================================================
+// 2. ĐỘNG CƠ TÍNH TOÁN (RULE ENGINE)
+// ============================================================
+const mod = s => Math.floor((Number(s || 10) - 10) / 2);
+const fmtS = n => (Number(n)||0) >= 0 ? ('+' + (Number(n)||0)) : String(Number(n)||0);
+const tvToTick = tv => Math.round(Number(tv || 0) * TV_TICK);
+const tickToTv = tk => (Number(tk || 0)) / TV_TICK;
+const fmtTv = tk => tickToTv(tk).toLocaleString('vi-VN',{minimumFractionDigits:2,maximumFractionDigits:2});
+const fmtTvExact = tk => tickToTv(tk).toFixed(8).replace(/0+$/,'').replace(/\.$/,'') || '0';
+const esc = s => String(s ?? '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const uid = () => Math.random().toString(36).slice(2, 9);
+function genCharCode() {
+  const c = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  const seg = () => Array.from({length:4}, () => c[Math.floor(Math.random()*c.length)]).join('');
+  return `TDVT-${seg()}-${seg()}`;
+}
+function getMastery(dlh) {
+  const v = Number(dlh || 0);
+  if (v >= 100) return {name:'Viên mãn',mod:3,next:null,dc:null};
+  if (v >= 60)  return {name:'Đại thành',mod:2,next:100,dc:19};
+  if (v >= 30)  return {name:'Tiểu thành',mod:1,next:60,dc:16};
+  if (v >= 10)  return {name:'Sơ nhập',mod:0,next:30,dc:13};
+  return {name:'Đang học',mod:0,next:10,dc:10};
+}
+function getNpcTier(hc) {
+  const v = Number(hc || 0);
+  if (v >= 100) return {label:'Tri kỷ',color:'var(--gold)'};
+  if (v >= 80)  return {label:'Gắn bó sâu sắc',color:'var(--gold)'};
+  if (v >= 60)  return {label:'Tin cậy',color:'var(--jade)'};
+  if (v >= 40)  return {label:'Thân thiết',color:'var(--jade)'};
+  if (v >= 20)  return {label:'Thiện cảm',color:'var(--mp)'};
+  if (v >= -20) return {label:'Trung lập',color:'var(--text-soft)'};
+  if (v >= -60) return {label:'Ác cảm',color:'var(--tl)'};
+  return {label:'Thù địch',color:'var(--danger)'};
+}
+const getProfBonus = (t, g) => PROF_BONUS_TABLE[Math.min(5,Math.max(1,t||1))][Math.min(3,Math.max(0,g||0))];
+const getProfMult = t => Math.pow(5, Math.max(1, Number(t)||1) - 1);
+const getProfThresh = (t, g) => (t === 5 && g === 3) ? null : PROF_BASE_THRESHOLDS[g] * getProfMult(t);
+function calcCraftExp(tier, diff, quality) {
+  const m = getProfMult(tier);
+  if (diff === 'down2') return 0;
+  if (diff === 'down1') {
+    const map = { fail:0, low:4, mid:4, high:6, peak:8 };
+    return (map[quality] || 0) * m;
+  }
+  const base = ({ fail:10, low:25, mid:30, high:30, peak:40 }[quality] || 0) * m;
+  return diff === 'up1' ? Math.round(base * 1.5) : base;
+}
+
+function computeShields(sources) {
+  const active = (sources || []).filter(s => s.active);
+  const stack = active.filter(s => s.mode === 'stack');
+  const groups = {};
+  active.filter(s => s.mode === 'replace').forEach(s => {
+    const g = (s.group || 'mac_dinh').trim().toLowerCase();
+    (groups[g] = groups[g] || []).push(s);
+  });
+  const chosen = [];
+  Object.values(groups).forEach(arr => {
+    arr.sort((a,b) => (b.max-a.max) || (b.cur-a.cur) || ((a.order||0)-(b.order||0)));
+    if (arr[0]) chosen.push(arr[0]);
+  });
+  const eff = [...stack, ...chosen];
+  return {
+    totalMax: eff.reduce((a,s) => a + Math.max(0, Number(s.max)||0), 0),
+    totalCur: eff.reduce((a,s) => a + Math.max(0, Math.min(Number(s.max)||0, Number(s.cur)||0)), 0),
+    effIds: eff.map(s => s.id)
+  };
+}
+function applyShieldDamage(sources, absorb) {
+  let rem = Math.max(0, Math.floor(absorb));
+  if (!rem) return;
+  const { effIds } = computeShields(sources);
+  const eff = sources.filter(s => effIds.includes(s.id) && s.cur > 0);
+  eff.sort((a,b) => {
+    const ah = Number(a.duration) > 0, bh = Number(b.duration) > 0;
+    if (ah !== bh) return ah ? -1 : 1;
+    if (ah && bh && Number(a.duration) !== Number(b.duration)) return Number(a.duration) - Number(b.duration);
+    return (a.order||0) - (b.order||0);
+  });
+  for (const s of eff) {
+    if (rem <= 0) break;
+    const take = Math.min(s.cur, rem);
+    s.cur -= take; rem -= take;
+  }
+}
+function healShieldsGeneral(sources, amt) {
+  let rem = Math.max(0, Math.floor(amt));
+  const { effIds } = computeShields(sources);
+  const eff = sources.filter(s => effIds.includes(s.id) && s.cur < s.max);
+  eff.sort((a,b) => {
+    const da = (a.max - a.cur), db = (b.max - b.cur);
+    if (db !== da) return db - da;
+    const ad = Number(a.duration) > 0 ? Number(a.duration) : 999999;
+    const bd = Number(b.duration) > 0 ? Number(b.duration) : 999999;
+    return ad - bd;
+  });
+  let total = 0;
+  for (const s of eff) {
+    if (rem <= 0) break;
+    const add = Math.min(s.max - s.cur, rem);
+    s.cur += add; rem -= add; total += add;
+  }
+  return total;
+}
+
+function computeDerived(c) {
+  const realm = REALMS[Math.min(28, Math.max(0, c.realmIdx || 0))];
+  const nextRealm = REALMS[realm.idx + 1] || null;
+  const m = {};
+  STATS.forEach(s => m[s.key] = mod(c.stats[s.key]));
+
+  const profB = { hp:0, mp:0, tl:0, sl:0, danSpec:0 };
+  (c.professions || []).forEach(p => {
+    const meta = PROF_LIST.find(x => x.key === p.key);
+    if (!meta) return;
+    const b = getProfBonus(p.tier, p.grade);
+    meta.res.forEach(r => profB[r] += b);
+    if (p.key === 'dan') profB.danSpec = Math.max(profB.danSpec, b);
+  });
+
+  const hpMax = Math.max(1, Math.floor((realm.hp + 3*m.cc) * (1 + profB.hp))) + Number(c.bonusRes?.hp||0);
+  const mpMax = Math.max(1, Math.floor((realm.mp + 3*m.kh) * (1 + profB.mp))) + Number(c.bonusRes?.mp||0);
+  const tlMax = Math.max(1, Math.floor((realm.tl + 2*(m.cc+m.ld)) * (1 + profB.tl))) + Number(c.bonusRes?.tl||0);
+  const slMax = Math.max(1, Math.floor((realm.sl + 2*(m.tt+m.tc)) * (1 + profB.sl))) + Number(c.bonusRes?.sl||0);
+
+  const clMax = realm.cl + Math.max(0, Math.floor((m.tt + m.tc) / 2));
+  const clUsed = (c.techniques || []).filter(t => t.activeLoad).reduce((a,t) => a + (Number(t.load)||0), 0);
+  const shield = computeShields(c.shields || []);
+
+  const defProf = Number(c.combat?.defProf || 0);
+  const evasion = 10 + m.tp + defProf + Number(c.combat?.equipDef || 0);
+  const parryReduce = Math.max(0, 2 + m.ld + defProf + Number(c.combat?.equipParry || 0));
+  const passivePerc = 10 + m.tt + Number(c.combat?.percProf || 0);
+
+  const speedBase = Math.round(realm.speed * (1 + 0.05 * m.tp));
+  const zeroSpeed = (c.conditions || []).some(x => x.active && (STANDARD_CONDITIONS.find(sc => sc.id === x.stdId)?.zeroSpeed || x.zeroSpeed));
+  let speedFinal = zeroSpeed ? 0 : (c.combat?.moveSeal ? 6 : Math.max(0, Math.round(speedBase * (1 + (Number(c.combat?.speedBuffPct)||0) - (Number(c.combat?.speedDebuffPct)||0)))));
+
+  const depleted = [];
+  if ((c.resources.mp||0) <= 0) depleted.push('Linh Lực Khô Kiệt');
+  if ((c.resources.tl||0) <= 0) depleted.push('Thể Lực Kiệt Quệ');
+  if ((c.resources.sl||0) <= 0) depleted.push('Thần Thức Suy Kiệt');
+
+  const lifeMax = realm.life + Number(c.lifespanBonus||0) - Number(c.lifespanLoss||0);
+  const lifeRem = lifeMax - Number(c.age||18);
+
+  const rootCount = Math.min(5, Math.max(1, (c.spiritRoot?.elements||[]).length || 3));
+  const rootMeta = SPIRIT_ROOT_META[rootCount];
+  const mainMethod = (c.methods || []).find(x => x.isMain) || null;
+  const mainMastery = getMastery(mainMethod ? mainMethod.dlh : 0);
+  const compatObj = COMPAT_LEVELS.find(x => x.key === (c.cultivation?.compat || 'normal')) || COMPAT_LEVELS[1];
+  const methodEff = Number(c.cultivation?.methodEff ?? 1);
+  const envFactor = Number(c.cultivation?.envFactor ?? 1);
+  const statusFactor = Number(c.cultivation?.statusFactor ?? 1);
+  const cultFactor = rootMeta.factor * compatObj.factor * methodEff * envFactor * statusFactor;
+
+  const baseTick = tvToTick(realm.tvTotal);
+  const stageNeedTv = nextRealm ? nextRealm.tvStep : 0;
+  const stageNeedTick = tvToTick(stageNeedTv);
+  const stageEarnedTick = Number(c.tvTick || 0) - baseTick;
+  const stageOverTick = nextRealm ? Math.max(0, stageEarnedTick - stageNeedTick) : 0;
+  const stagePct = nextRealm && stageNeedTick > 0 ? Math.min(100, Math.max(0, (stageEarnedTick / stageNeedTick)*100)) : 100;
+
+  let dailyTick = 0, dailyCapped = false, dailyCapTick = 0;
+  if (nextRealm && stageNeedTv > 0) {
+    const rawTick = tvToTick(stageNeedTv * MAJOR_MEDITATE_RATE[nextRealm.major] * cultFactor);
+    dailyCapTick = tvToTick(stageNeedTv * 0.0003);
+    if (rawTick > dailyCapTick) { dailyTick = dailyCapTick; dailyCapped = true; }
+    else dailyTick = rawTick;
+  }
+
+  return {
+    realm, nextRealm, m, profB, hpMax, mpMax, tlMax, slMax,
+    clMax, clUsed, clFree: clMax - clUsed, shield, evasion, parryReduce, passivePerc,
+    speedBase, speedFinal, jumpLong: Math.round(speedFinal/3), jumpHigh: Math.round(speedFinal/10),
+    depleted, depPen: Math.min(4, depleted.length * 2), lifeMax, lifeRem,
+    rootCount, rootMeta, mainMethod, mainMastery, compatObj, cultFactor,
+    stageNeedTv, stageNeedTick, stageEarnedTick, stageOverTick, stagePct,
+    dailyTick, dailyCapped, dailyCapTick
+  };
+}
+
+function computeSuppression(selfIdx, targIdx, hasCounter, counterBonus) {
+  const sr = REALMS[selfIdx]||REALMS[0], tr = REALMS[targIdx]||REALMS[0];
+  const delta = Math.abs(sr.ms - tr.ms);
+  const raw = Math.ceil(delta / 2);
+  const majorDiff = tr.major - sr.major;
+  const eff = Math.max(0, raw - (hasCounter ? Math.max(0, Number(counterBonus)||0) : 0));
+  const higher = sr.ms > tr.ms ? 'self' : (tr.ms > sr.ms ? 'target' : 'equal');
+  const tier = delta>=30?'Cách biệt áp đảo':delta>=18?'Áp chế đại cảnh giới':delta>=10?'Áp chế sâu':delta>=6?'Áp chế mạnh':delta>=3?'Ưu thế rõ':'Gần ngang sức';
+  const unlocked = majorDiff <= 0 ? true : Boolean(hasCounter);
+  const gateMsg = majorDiff <= 0 ? 'Cùng đại cảnh giới hoặc cao hơn: mở kiểm định thường.'
+    : majorDiff === 1 ? (unlocked ? 'Chênh 1 đại cảnh giới — Đã bật khắc chế hợp lệ: MỞ kiểm định.' : 'Chênh 1 đại cảnh giới — KHÓA đòn thường! Bật nguồn khắc chế hợp lệ để mở.')
+    : (unlocked ? 'Chênh ≥2 đại cảnh giới — Đã bật khắc chế đặc biệt (GM): MỞ kiểm định.' : 'Chênh ≥2 đại cảnh giới — KHÓA đòn thường! Cần khắc chế đặc biệt được GM xác nhận.');
+  return { sr, tr, delta, raw, eff, majorDiff, higher, tier, unlocked, gateMsg };
+}
+
+function simulateDamage8Steps(c, d, inp) {
+  const raw = Math.max(0, Number(inp.rawDmg)||0);
+  const pRes = Math.min(50, Math.max(0, Number(inp.pierceResPct)||0)) / 100;
+  let rFac = 1, rDesc = 'Bình thường (×1)';
+  if (inp.resMode === 'resist') { rFac = Math.min(1, 0.5 + pRes); rDesc = `Kháng tính${pRes>0?` + Xuyên ${(pRes*100).toFixed(0)}%`:''} (×${rFac.toFixed(2)})`; }
+  else if (inp.resMode === 'weak') { rFac = 1.5; rDesc = 'Nhược điểm (×1,5)'; }
+  else if (inp.resMode === 'immune') { rFac = inp.pierceImmune ? 1 : 0; rDesc = inp.pierceImmune ? 'Xuyên Miễn Nhiễm (×1)' : 'Miễn nhiễm (×0)'; }
+  const afterRes = Math.floor(raw * rFac);
+  const parryVal = inp.useParry ? Math.max(0, Number(inp.parryVal ?? d.parryReduce)) : 0;
+  const afterParry = Math.max(0, afterRes - parryVal);
+  const pSh = Math.min(50, Math.max(0, Number(inp.pierceShieldPct)||0)) / 100;
+  const effRate = Math.max(0, 0.5 - pSh);
+  const sBefore = d.shield.totalCur;
+  const absorbed = Math.min(sBefore, Math.floor(afterParry * effRate));
+  const sAfter = sBefore - absorbed;
+  const pierceHp = afterParry - absorbed;
+  const isShatter = sBefore > 0 && sAfter === 0 && absorbed > 0;
+  const isCrit = Boolean(inp.isCrit);
+  const doubled = isShatter || isCrit;
+  const finalDmg = doubled ? pierceHp * 2 : pierceHp;
+  const hpBefore = Number(c.resources.hp || 0);
+  const hpAfter = Math.max(0, hpBefore - finalDmg);
+  const directDeath = (finalDmg >= hpBefore + d.hpMax && finalDmg > 0) || (Boolean(inp.isFinisher) && hpBefore <= 0);
+  const entersCrit = !directDeath && hpAfter === 0 && finalDmg > 0;
+  const pct = d.hpMax > 0 ? finalDmg / d.hpMax : 0;
+  let inj = null, injNote = '', critWarn = false;
+  if (pct >= 0.50) { inj = 'Nghiêm trọng'; injNote = '≥50% HP tối đa (≥180 ngày)'; }
+  else if (pct >= 0.35) { inj = 'Nặng'; injNote = '35%–50% HP tối đa (−4, 60 ngày)'; }
+  else if (pct >= 0.20) { inj = 'Trung bình'; injNote = '20%–35% HP tối đa (−2, 10 ngày)'; }
+  else if (pct >= 0.10) { inj = 'Nhẹ'; injNote = '10%–20% HP tối đa (−1, 2 ngày)'; }
+  else if (isCrit && finalDmg > 0) {
+    critWarn = true;
+    inj = 'Cảnh báo Chí mạng (Gợi ý Thương thế Nhẹ)';
+    injNote = 'Sát thương <10% HP tối đa nhưng là đòn Chí mạng (Bước 3 §7.1) — xác nhận gắn thương thế phù hợp.';
+  }
+  return { raw, rDesc, afterRes, parryVal, afterParry, sBefore, effRate, absorbed, sAfter, pierceHp, isShatter, isCrit, doubled, finalDmg, hpBefore, hpAfter, pct, directDeath, entersCrit, inj, injNote, critWarn };
+}
+
+function computeBreakthrough(c, d, prep) {
+  const r = d.realm, nr = d.nextRealm;
+  if (!nr) return null;
+  const isMajor = r.nextTier === 'Đại';
+  const statKeys = (isMajor && r.majorStats) ? r.majorStats : [c.cultivation?.breakthroughStat || 'kh'];
+  const statMod = statKeys.reduce((a,k) => a + (d.m[k]||0), 0);
+  const overRatio = d.stageNeedTick > 0 ? d.stageOverTick / d.stageNeedTick : 0;
+  const tvMod = overRatio >= 0.5 ? 3 : overRatio >= 0.25 ? 2 : overRatio >= 0.1 ? 1 : 0;
+  const found = FOUNDATION_TIERS.find(f => f.tier === Number(c.foundationTier||3)) || FOUNDATION_TIERS[2];
+  const maxPrep = r.nextTier === 'Đại' ? 4 : r.nextTier === 'Trung' ? 3 : 2;
+  const prepMod = Math.min(maxPrep, Math.max(0, Number(prep)||0));
+  const totalMod = statMod + tvMod + found.mod + d.mainMastery.mod + prepMod;
+  const hasTv = d.stageEarnedTick >= d.stageNeedTick;
+  const masteryOk = !r.minMastery || (d.mainMethod && Number(d.mainMethod.dlh||0) >= r.minMastery);
+  const ready = hasTv && Boolean(c.seals?.meditateDone) && Boolean(c.seals?.questDone) && masteryOk;
+  return { dc:r.nextDc, tier:r.nextTier, isMajor, statKeys, statMod, overRatio, tvMod, found, masteryMod:d.mainMastery.mod, maxPrep, prepMod, totalMod, hasTv, masteryOk, ready };
+}
+
+function judgeBreakthrough(roll, total, dc) {
+  const diff = total - dc;
+  const nat = roll === 20 ? ' (Nat 20!)' : (roll === 1 ? ' (Nat 1 — thêm biến cố phụ theo tình huống)' : '');
+  if (diff >= 10) return { ok:true, grade:'Thành công vượt trội', detail:`Vượt DC +${diff}${nat}.`, color:'var(--gold)' };
+  if (diff >= 5)  return { ok:true, grade:'Thành công vững chắc', detail:`Vượt DC +${diff}${nat}.`, color:'var(--jade)' };
+  if (diff >= 0)  return { ok:true, grade:'Thành công', detail:`Đạt DC (+${diff})${nat}.`, color:'var(--jade)' };
+  const miss = -diff;
+  if (miss <= 4)  return { ok:false, grade:'Thất bại nhẹ', detail:`Hụt ${miss}${nat}. Hao tài nguyên chuẩn bị; bảo lưu TV & Song Ấn.`, color:'var(--tl)' };
+  if (miss <= 9)  return { ok:false, grade:'Thất bại rõ rệt', detail:`Hụt ${miss}${nat}. Khí tức nghịch hành; bảo lưu TV & Song Ấn.`, color:'var(--tl)' };
+  if (miss <= 14) return { ok:false, grade:'Thất bại nặng', detail:`Hụt ${miss}${nat}. Thương tổn căn cơ/nội tức; cần điều dưỡng.`, color:'var(--danger)' };
+  return { ok:false, grade:'Thất bại thảm khốc', detail:`Hụt ${miss}${nat}. Phản phệ nghiêm trọng tùy cấp bình cảnh!`, color:'var(--danger)' };
+}
+
+function generateSeal(code, formula, rolls, total, ts) {
+  const s = `${code||'TDVT'}|${ts}|${formula}|${rolls.join(',')}|${total}`;
+  let h1 = 0x811c9dc5, h2 = 0x1000193;
+  for (let i=0; i<s.length; i++) { const c = s.charCodeAt(i); h1 = Math.imul(h1^c, 0x01000193); h2 = Math.imul(h2^(c+i), 0x85ebca6b); }
+  return `TC-${(h1>>>0).toString(36).toUpperCase().padStart(4,'0').slice(0,4)}-${(h2>>>0).toString(36).toUpperCase().padStart(4,'0').slice(0,4)}`;
+}
+
+// ============================================================
+// 3. HIỆU ỨNG & ÂM THANH WEB AUDIO (VFX)
+// ============================================================
+const VFX = {
+  ctx: null, parts: [], bursts: [],
+  audio() {
+    if (!APP.settings.soundOn) return null;
+    if (!this.ctx) { const AC = window.AudioContext || window.webkitAudioContext; if (AC) this.ctx = new AC(); }
+    if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume().catch(()=>{});
+    return this.ctx;
+  },
+  tone(freq, dur, type='sine', vol=0.1, delay=0) {
+    const c = this.audio(); if (!c) return;
+    const t = c.currentTime + delay, o = c.createOscillator(), g = c.createGain();
+    o.type = type; o.frequency.setValueAtTime(freq, t);
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t+0.015); g.gain.exponentialRampToValueAtTime(0.0001, t+dur);
+    o.connect(g); g.connect(c.destination); o.start(t); o.stop(t+dur+0.02);
+  },
+  sound(k) {
+    if (!APP.settings.soundOn) return;
+    if (k==='tick') this.tone(360+Math.random()*180, 0.04, 'triangle', 0.05);
+    else if (k==='bell') { this.tone(523.25,0.5,'sine',0.1); this.tone(783.99,0.6,'sine',0.06,0.06); }
+    else if (k==='heal') [440,554,659].forEach((f,i)=>this.tone(f,0.4,'sine',0.08,i*0.07));
+    else if (k==='meditate') [261.6,329.6,392,523.2,659.2].forEach((f,i)=>this.tone(f,0.85,'sine',0.07,i*0.11));
+    else if (k==='nat20'||k==='breakthrough') [523.2,659.2,784,1046.5,1318.5].forEach((f,i)=>this.tone(f,0.8,'triangle',0.1,i*0.08));
+    else if (k==='nat1'||k==='shatter') { this.tone(148,0.4,'sawtooth',0.12); this.tone(110,0.5,'square',0.08,0.08); }
+  },
+  toast(msg, tone='') {
+    const w = document.getElementById('toastWrap'); if (!w) return;
+    const el = document.createElement('div'); el.className = 'toast ' + tone; el.textContent = msg;
+    w.appendChild(el);
+    setTimeout(() => { el.style.opacity='0'; el.style.transform='translateX(20px)'; el.style.transition='all 0.25s'; setTimeout(()=>el.remove(),260); }, 3200);
+  },
+  float(txt, color='var(--gold)', x=null, y=null) {
+    const el = document.createElement('div'); el.className = 'float-delta'; el.textContent = txt; el.style.color = color;
+    el.style.left = (x ?? window.innerWidth/2) + 'px'; el.style.top = (y ?? Math.min(210, window.innerHeight*0.24)) + 'px';
+    document.body.appendChild(el); setTimeout(()=>el.remove(), 1300);
+  },
+  qiWave() {
+    [0, 220].forEach((d,i) => setTimeout(() => {
+      const r = document.createElement('div'); r.className = 'qi-ring-fx'; if (i===1) r.style.borderColor = 'var(--gold)';
+      document.body.appendChild(r); setTimeout(()=>r.remove(), 1200);
+    }, d));
+    this.burst(window.innerWidth/2, window.innerHeight/2, 26, true);
+  },
+  goldBurst(title, sub) {
+    this.burst(window.innerWidth/2, window.innerHeight*0.35, 55, false);
+    const b = document.createElement('div'); b.className = 'gold-burst-banner font-serif';
+    b.innerHTML = `<div style="font-size:19px;font-weight:800;">✦ ${esc(title)} ✦</div><div style="font-size:13px;margin-top:4px;opacity:0.9;">${esc(sub||'')}</div>`;
+    document.body.appendChild(b);
+    setTimeout(()=>{ b.style.opacity='0'; b.style.transition='opacity 0.45s'; setTimeout(()=>b.remove(),480); }, 2800);
+  },
+  shake() {
+    const r = document.getElementById('appRoot'); if (!r) return;
+    r.classList.remove('shake-now'); void r.offsetWidth; r.classList.add('shake-now');
+    setTimeout(()=>r.classList.remove('shake-now'), 500);
+  },
+  burst(cx, cy, n=30, jade=false) {
+    for (let i=0;i<n;i++) {
+      const a = Math.random()*Math.PI*2, sp = 1.6+Math.random()*4.8;
+      this.bursts.push({x:cx,y:cy,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp-1.1,life:1,r:2+Math.random()*3.5,jade:jade?Math.random()>0.35:Math.random()>0.78});
+    }
+  },
+  initCanvas() {
+    const cv = document.getElementById('qiCanvas'); if (!cv) return;
+    const ctx = cv.getContext('2d');
+    const rs = () => { cv.width = window.innerWidth; cv.height = window.innerHeight; };
+    rs(); window.addEventListener('resize', rs);
+    this.parts = Array.from({length:32}, () => ({
+      x:Math.random()*cv.width, y:Math.random()*cv.height, r:1+Math.random()*2.2,
+      vy:-(0.15+Math.random()*0.4), vx:(Math.random()-0.5)*0.24, a:0.12+Math.random()*0.3, jade:Math.random()>0.55
+    }));
+    const tick = () => {
+      ctx.clearRect(0,0,cv.width,cv.height);
+      const st = getComputedStyle(document.documentElement);
+      const c1 = st.getPropertyValue('--p1').trim()||'228,188,106', c2 = st.getPropertyValue('--p2').trim()||'56,201,159';
+      if (APP.settings.particlesOn) {
+        for (const p of this.parts) {
+          p.x += p.vx; p.y += p.vy;
+          if (p.y < -10) { p.y = cv.height+10; p.x = Math.random()*cv.width; }
+          if (p.x < -10) p.x = cv.width+10; if (p.x > cv.width+10) p.x = -10;
+          ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,Math.PI*2); ctx.fillStyle = `rgba(${p.jade?c2:c1},${p.a})`; ctx.fill();
+        }
+      }
+      for (let i=this.bursts.length-1; i>=0; i--) {
+        const b = this.bursts[i]; b.x+=b.vx; b.y+=b.vy; b.vy+=0.06; b.life-=0.022;
+        if (b.life <= 0) { this.bursts.splice(i,1); continue; }
+        ctx.beginPath(); ctx.arc(b.x,b.y,b.r*b.life,0,Math.PI*2); ctx.fillStyle = `rgba(${b.jade?c2:c1},${b.life*0.9})`; ctx.fill();
+      }
+      requestAnimationFrame(tick);
+    };
+    tick();
+  }
+};
+document.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b || b.disabled) return;
+  const r = b.getBoundingClientRect(), d = document.createElement('span');
+  d.className = 'ripple-dot'; d.style.left = (e.clientX-r.left-14)+'px'; d.style.top = (e.clientY-r.top-14)+'px';
+  b.appendChild(d); setTimeout(()=>d.remove(), 560);
+});
+
+// ============================================================
+// 4. TRẠNG THÁI ỨNG DỤNG, MẪU NHÂN VẬT & ĐỒNG BỘ GOOGLE SHEET
+// ============================================================
+const LS_SETTINGS = 'tdvt_settings_v2';
+const LS_INDEX = 'tdvt_char_index_v2';
+const LS_CHAR = code => 'tdvt_char_v2_' + String(code).trim();
+
+const APP = {
+  view: 'entry', // 'entry' | 'wizard' | 'sheet'
+  tab: 'overview',
+  settings: { theme:'dark', soundOn:true, particlesOn:true, apiUrl:'' },
+  char: null,
+  cloudStatus: 'idle', // idle | syncing | ok | offline | error
+  lastSyncedAt: 0,
+  wizard: null,
+  ui: {
+    targetRealmIdx: 6, hasCounter: false, counterBonus: 0,
+    dmg: { rawDmg:30, dmgType:'Vật lý', resMode:'normal', pierceResPct:0, pierceImmune:false, useParry:false, pierceShieldPct:0, isCrit:false, isFinisher:false },
+    btPrep: 1, medHours: 4, rewardTierIdx: 2, rewardPct: 2.0, customTv: 10
+  },
+  dice: {
+    open:false, rolling:false, title:'Thiên Cơ Quẻ Bàn', formula:'1d20',
+    statKey:'', prof:0, extra:0, dc:null, count:1, sides:20, dropLow:false,
+    last:null, onResolve:null
+  }
+};
+
+function makeBlankChar(overrides={}) {
+  const base = {
+    code: genCharCode(), updatedAt: Date.now(), baseUpdatedAt: 0,
+    name: 'Vô Danh Tu Sĩ', title: '', age: 18, gender: 'Nam', origin: '', sect: 'Tán tu',
+    path: 'Kiếm tu', maBranch: '', specialTradition: '',
+    realmIdx: 0, tvTick: 0, statGrowthPoints: 0,
+    stats: { ld:12, tp:14, cc:12, kh:15, nt:13, tt:10, tc:10 },
+    spiritRoot: { elements:['Kim','Mộc','Thủy'] },
+    foundationTier: 3, physique: 'Phàm thể', talent: '',
+    lifespanBonus: 0, lifespanLoss: 0,
+    bonusRes: { hp:0, mp:0, tl:0, sl:0 },
+    resources: { hp:21, mp:16, tl:16, sl:4 },
+    combat: { defProf:0, equipDef:0, equipParry:0, percProf:0, speedBuffPct:0, speedDebuffPct:0, moveSeal:false },
+    ae: { main:true, quick:true, move:true, reaction:true, interact:true, round:1 },
+    shields: [],
+    conditions: [],
+    injury: { tier:'', area:'', penalty:'', days:0, note:'' },
+    cultivation: { compat:'normal', methodEff:1.0, envFactor:1.0, statusFactor:1.0, breakthroughStat:'kh', todayMedHours:0 },
+    seals: { meditateDone:false, meditateNote:'', questDone:false, questNote:'' },
+    skills: [
+      { id:uid(), name:'Kiếm pháp / Võ kỹ', stat:'tp', prof:2 },
+      { id:uid(), name:'Cảm tri linh khí', stat:'tt', prof:2 }
+    ],
+    methods: [
+      { id:uid(), catId:'CPH-0001', name:'Thanh Vân Tụ Khí Quyết', tier:1, grade:0, isMain:true, completeness:'Hoàn chỉnh', compat:'Tương thích', dlh:12, modules:'Tâm pháp (Hoàn chỉnh), Kiếm quyết (Hoàn chỉnh)' }
+    ],
+    techniques: [
+      { id:uid(), catId:'KTH-0001', name:'Thanh Vân Kiếm Khí', tier:1, grade:0, group:'Công kích', mode:'Chủ động tức thời', nature:'Kỹ thuật thường',传:'Thông truyền', stat:'tp', load:1, activeLoad:false, costRes:'mp', costTier:'std', range:'30m', effect:'2d6 + B_TP sát thương Kim', dlh:15 }
+    ],
+    professions: [],
+    equipment: {
+      weapon: { name:'Thanh Thiết Kiếm', tier:1, grade:0, bound:'Không', isBound:false, passive:'+1 công kích cận chiến', active:'', durability:'Tốt' },
+      armor:  { name:'Bố Y Hộ Thân', tier:1, grade:0, bound:'Không', isBound:false, passive:'+1 Né Tránh', active:'', durability:'Tốt' },
+      acc1:   { name:'', tier:1, grade:0, bound:'Không', isBound:false, passive:'', active:'', durability:'' },
+      acc2:   { name:'', tier:1, grade:0, bound:'Không', isBound:false, passive:'', active:'', durability:'' },
+      aux:    { name:'Túi Trữ Vật (Hạ phẩm)', tier:1, grade:0, bound:'Có', isBound:true, passive:'Lưu trữ hành trang', active:'', durability:'Tốt' }
+    },
+    spiritStones: 15,
+    items: [
+      { id:uid(), name:'Hồi Khí Đan', group:'Bổ dưỡng', tier:1, grade:0, action:'Thao tác nhanh', qty:5, dose:1, healType:'mp_pct', healVal:10, isPill:true, effect:'Hồi 10% MP tối đa (nhận Bonus Đan sư)' },
+      { id:uid(), name:'Hồi Huyết Đan', group:'Bổ dưỡng', tier:1, grade:0, action:'Thao tác nhanh', qty:3, dose:1, healType:'hp_flat', healVal:10, isPill:true, effect:'Hồi 10 HP (nhận Bonus Đan sư)' }
+    ],
+    npcs: [],
+    logs: []
+  };
+  const c = Object.assign(base, overrides);
+  const d = computeDerived(c);
+  if (!overrides.resources) c.resources = { hp:d.hpMax, mp:d.mpMax, tl:d.tlMax, sl:d.slMax };
+  return c;
+}
+
+function makeDemoChar() {
+  const c = makeBlankChar({
+    code: 'TDVT-DEMO-7777',
+    name: 'Lâm Thanh Huyền', title: 'Thanh Vân Kiếm Khách', age: 23, gender: 'Nam',
+    origin: 'Hàn môn tán tu', sect: 'Thanh Vân Môn (Ngoại môn)', path: 'Kiếm tu',
+    realmIdx: 6, // Luyện Khí tầng 7
+    tvTick: tvToTick(1865.50),
+    stats: { ld:12, tp:15, cc:14, kh:16, nt:14, tt:13, tc:12 },
+    spiritRoot: { elements:['Kim','Phong'] }, // Song linh căn (biến dị Phong) -> ×1.30
+    foundationTier: 4, physique: 'Thanh Phong Kiếm Thể', talent: 'Kiếm tâm thông minh',
+    cultivation: { compat:'high', methodEff:1.25, envFactor:1.25, statusFactor:1.0, breakthroughStat:'tp', todayMedHours:0 },
+    seals: { meditateDone:true, meditateNote:'Đả tọa ổn định kinh mạch dưới thác Thanh Vân.', questDone:false, questNote:'Đánh bại Hắc Phong Yêu Lang bảo vệ dược điền.' },
+    shields: [
+      { id:uid(), name:'Huyền Quy Linh Thuẫn', mode:'replace', group:'linh_thuan', max:18, cur:18, duration:3, order:1, active:true },
+      { id:uid(), name:'Hộ Thân Phù (Hạ phẩm)', mode:'stack', group:'', max:10, cur:10, duration:1, order:2, active:true }
+    ],
+    methods: [
+      { id:uid(), catId:'CPH-0001', name:'Thanh Vân Kiếm Điển', tier:1, grade:1, isMain:true, completeness:'Hoàn chỉnh', compat:'Tương thích', dlh:42, modules:'Tâm pháp (Hoàn chỉnh), Kiếm quyết (Hoàn chỉnh), Kiếm thế (Khuyết thiếu)' },
+      { id:uid(), catId:'CPH-0014', name:'Bất Diệt Luyện Thể Quyết', tier:1, grade:0, isMain:false, completeness:'Khuyết thiên', compat:'Trung tính', dlh:15, modules:'Pháp môn Luyện thể (Hoàn chỉnh)' }
+    ],
+    techniques: [
+      { id:uid(), catId:'KTH-0001', name:'Thanh Vân Kiếm Khí', tier:1, grade:1, group:'Công kích', mode:'Chủ động tức thời', nature:'Kỹ thuật thường', stat:'tp', load:1, activeLoad:false, costRes:'mp', costTier:'std', range:'30m', effect:'2d8 + B_TP sát thương Kim', dlh:35 },
+      { id:uid(), catId:'KTH-0008', name:'Thanh Vân Kiếm Thế', tier:1, grade:1, group:'Phụ trợ', mode:'Thế vận hành', nature:'Kỹ thuật thường', stat:'tp', load:2, activeLoad:true, costRes:'mp', costTier:'light', range:'Bản thân', effect:'Cường hóa kiếm khí +2 công kích, mở liên chiêu', dlh:22 },
+      { id:uid(), catId:'KTH-0012', name:'Vân Ảnh Bộ', tier:1, grade:1, group:'Thân pháp', mode:'Chủ động tức thời', nature:'Kỹ thuật thường', stat:'tp', load:1, activeLoad:false, costRes:'tl', costTier:'light', range:'Bản thân', effect:'+50% TĐC trong lượt', dlh:18 }
+    ],
+    professions: [
+      { id:uid(), key:'dan', tier:1, grade:1, expTheory:1200, expPractice:2900, expLowTier:400, recipes:'Hồi Khí Đan, Hồi Huyết Đan, Tụ Linh Đan' }
+    ],
+    npcs: [
+      { id:uid(), name:'Tô Mộng Dao (Sư tỷ Đan Đường)', hc:48, factor:1.0, personality:'Ôn hòa, trọng chữ tín', flags:'Ân tình dược điền', note:'Có thể nhờ luyện đan trung phẩm.' },
+      { id:uid(), name:'Lục Hành (Chấp sự Ngoại môn)', hc:-15, factor:0.5, personality:'Nghiêm khắc, thực dụng', flags:'Chưa giải hiểu lầm', note:'Đang dò xét nguồn gốc kiếm phổ.' }
+    ],
+    spiritStones: 42
+  });
+  const d = computeDerived(c);
+  c.resources = { hp: d.hpMax - 4, mp: d.mpMax - 6, tl: d.tlMax, sl: d.slMax };
+  c.logs = [{ time: new Date().toLocaleString('vi-VN'), type:'Hệ thống', msg:'Khởi tạo hồ sơ mẫu Lâm Thanh Huyền (Luyện Khí tầng 7).' }];
+  return c;
+}
+
+function loadSettings() {
+  try { Object.assign(APP.settings, JSON.parse(localStorage.getItem(LS_SETTINGS) || '{}')); } catch(e){}
+  document.documentElement.setAttribute('data-theme', APP.settings.theme || 'dark');
+}
+function saveSettings() {
+  localStorage.setItem(LS_SETTINGS, JSON.stringify(APP.settings));
+  document.documentElement.setAttribute('data-theme', APP.settings.theme || 'dark');
+}
+function getLocalIndex() {
+  try { return JSON.parse(localStorage.getItem(LS_INDEX) || '[]'); } catch(e){ return []; }
+}
+function saveCharLocal(char=APP.char) {
+  if (!char || !char.code) return;
+  char.updatedAt = Date.now();
+  localStorage.setItem(LS_CHAR(char.code), JSON.stringify(char));
+  const idx = getLocalIndex().filter(x => x.code !== char.code);
+  const r = REALMS[char.realmIdx || 0];
+  idx.unshift({ code:char.code, name:char.name, realm:r.name, updatedAt:char.updatedAt });
+  localStorage.setItem(LS_INDEX, JSON.stringify(idx.slice(0, 25)));
+}
+function loadCharLocal(code) {
+  try { const raw = localStorage.getItem(LS_CHAR(code)); return raw ? JSON.parse(raw) : null; } catch(e){ return null; }
+}
+function addLog(type, msg) {
+  if (!APP.char) return;
+  APP.char.logs = APP.char.logs || [];
+  APP.char.logs.unshift({ time: new Date().toLocaleString('vi-VN'), type, msg });
+  if (APP.char.logs.length > 120) APP.char.logs.length = 120;
+}
+function buildSummary(c) {
+  const d = computeDerived(c);
+  const st = c.injury?.tier ? `Thương: ${c.injury.tier}` : (d.depleted.length ? d.depleted.join(', ') : 'Ổn định');
+  return {
+    name: c.name, title: c.title, realm: d.realm.name, path: c.path,
+    hp: `${c.resources.hp}/${d.hpMax}`, mp: `${c.resources.mp}/${d.mpMax}`,
+    tl: `${c.resources.tl}/${d.tlMax}`, sl: `${c.resources.sl}/${d.slMax}`,
+    shield: `${d.shield.totalCur}/${d.shield.totalMax}`,
+    cl: `${d.clUsed}/${d.clMax}`, tv: fmtTv(c.tvTick),
+    lifespan: `${c.age}/${d.lifeMax} (còn ${d.lifeRem})`, status: st
+  };
+}
+
+let autoSyncTimer = null;
+function touchChar(autoCloud=true) {
+  if (!APP.char) return;
+  // Clamp current resources to new max cleanly (Bước 4 §4.5.4)
+  const d = computeDerived(APP.char);
+  APP.char.resources.hp = Math.max(0, Math.min(d.hpMax, Number(APP.char.resources.hp)||0));
+  APP.char.resources.mp = Math.max(0, Math.min(d.mpMax, Number(APP.char.resources.mp)||0));
+  APP.char.resources.tl = Math.max(0, Math.min(d.tlMax, Number(APP.char.resources.tl)||0));
+  APP.char.resources.sl = Math.max(0, Math.min(d.slMax, Number(APP.char.resources.sl)||0));
+  saveCharLocal(APP.char);
+  if (autoCloud && APP.settings.apiUrl && navigator.onLine) {
+    clearTimeout(autoSyncTimer);
+    autoSyncTimer = setTimeout(() => syncToCloud(false, true), 1800);
+  }
+}
+
+async function syncToCloud(force=false, silent=false) {
+  if (!APP.char) return;
+  const api = (APP.settings.apiUrl || '').trim();
+  if (!api) { if (!silent) VFX.toast('Chưa nhập Link Apps Script của GM (vào nút Cài đặt ⚙).', 'danger'); return; }
+  APP.cloudStatus = 'syncing'; renderHeaderOnly();
+  try {
+    const res = await fetch(api, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({
+        action: 'save', code: APP.char.code,
+        baseUpdatedAt: APP.char.baseUpdatedAt || 0, force,
+        summary: buildSummary(APP.char), data: APP.char
+      })
+    });
+    const out = await res.json();
+    if (out.conflict) {
+      APP.cloudStatus = 'error'; renderHeaderOnly();
+      openConflictModal(out.serverUpdatedAt, out.serverData);
+      return;
+    }
+    if (!out.ok) throw new Error(out.error || 'Lỗi không xác định');
+    APP.char.baseUpdatedAt = out.updatedAt;
+    APP.char.updatedAt = out.updatedAt;
+    APP.lastSyncedAt = out.updatedAt;
+    saveCharLocal(APP.char);
+    APP.cloudStatus = 'ok'; renderHeaderOnly();
+    if (!silent) { VFX.sound('bell'); VFX.toast('Đã đồng bộ lên Google Sheet của GM!', 'jade'); }
+  } catch (err) {
+    APP.cloudStatus = navigator.onLine ? 'error' : 'offline'; renderHeaderOnly();
+    if (!silent) VFX.toast('Lưu mây thất bại (đã giữ an toàn trên máy): ' + err.message, 'danger');
+  }
+}
+
+async function loadFromCloud(code, silent=false) {
+  const api = (APP.settings.apiUrl || '').trim();
+  if (!api) return null;
+  try {
+    const url = api + (api.includes('?') ? '&' : '?') + 'action=load&code=' + encodeURIComponent(code.trim());
+    const res = await fetch(url);
+    const out = await res.json();
+    if (out.ok && out.found && out.data) {
+      out.data.baseUpdatedAt = out.updatedAt || out.data.updatedAt || Date.now();
+      return out.data;
+    }
+    return null;
+  } catch(e) {
+    if (!silent) VFX.toast('Không kết nối được Google Sheet: ' + e.message, 'danger');
+    return null;
+  }
+}
+
+// ============================================================
+// 5. THIÊN CƠ QUẺ BÀN (SVG WHEEL + AUDIO + SEAL)
+// ============================================================
+function openDiceModal(opts={}) {
+  APP.dice = Object.assign({
+    open:true, rolling:false, title:'Thiên Cơ Quẻ Bàn', formula:'1d20',
+    statKey:'', prof:0, extra:0, dc:null, count:1, sides:20, dropLow:false,
+    last:null, onResolve:null
+  }, opts, { open:true, rolling:false });
+  renderModal();
+}
+
+function executeDiceRoll() {
+  const d = APP.dice;
+  if (d.rolling) return;
+  d.rolling = true;
+  renderModal();
+  const stage = document.getElementById('diceStage');
+  const core = document.getElementById('diceCoreNum');
+  let ticks = 0;
+  const iv = setInterval(() => {
+    ticks++;
+    VFX.sound('tick');
+    if (core) core.textContent = Math.floor(Math.random() * d.sides) + 1;
+    if (ticks >= 14) {
+      clearInterval(iv);
+      const rolls = Array.from({length: d.count}, () => Math.floor(Math.random()*d.sides) + 1);
+      let kept = [...rolls];
+      if (d.dropLow && kept.length > 1) {
+        const minIdx = kept.indexOf(Math.min(...kept));
+        kept.splice(minIdx, 1);
+      }
+      const sumDice = kept.reduce((a,b) => a+b, 0);
+      const statMod = (d.statKey && APP.char) ? mod(APP.char.stats[d.statKey]) : 0;
+      const totalMod = statMod + (Number(d.prof)||0) + (Number(d.extra)||0);
+      const total = sumDice + totalMod;
+      const isD20 = (d.count === 1 && d.sides === 20);
+      const nat20 = isD20 && rolls[0] === 20;
+      const nat1 = isD20 && rolls[0] === 1;
+      const ts = new Date().toISOString();
+      const fStr = `${d.count}d${d.sides}${d.dropLow?'(bỏ thấp)':''}${totalMod!==0 ? fmtS(totalMod) : ''}`;
+      const seal = generateSeal(APP.char?.code || 'TDVT', fStr, rolls, total, ts);
+      d.last = { rolls, kept, sumDice, totalMod, total, nat20, nat1, seal, fStr, ts: new Date().toLocaleTimeString('vi-VN') };
+      d.rolling = false;
+
+      if (nat20) { VFX.sound('nat20'); VFX.burst(window.innerWidth/2, window.innerHeight/2, 42, false); }
+      else if (nat1) { VFX.sound('nat1'); VFX.shake(); }
+      else VFX.sound('bell');
+
+      if (APP.char) {
+        addLog('Quẻ Bàn', `${d.title}: ${fStr} = ${total} [${rolls.join(',')}] · Mã ${seal}`);
+        touchChar(false);
+      }
+      if (typeof d.onResolve === 'function') d.onResolve(d.last);
+      renderModal();
+    }
+  }, 55);
+}
+
+// ============================================================
+// 6. THAO TÁC NGHIỆP VỤ (HỒI PHỤC, TĨNH TỌA, ĐỘT PHÁ, SÁT THƯƠNG)
+// ============================================================
+function doShortRest() {
+  const c = APP.char, d = computeDerived(c);
+  const addMp = Math.max(1, Math.floor(d.mpMax * 0.10));
+  const addTl = Math.max(1, Math.floor(d.tlMax * 0.25));
+  const addSl = Math.max(1, Math.floor(d.slMax * 0.10));
+  c.resources.mp = Math.min(d.mpMax, c.resources.mp + addMp);
+  c.resources.tl = Math.min(d.tlMax, c.resources.tl + addTl);
+  c.resources.sl = Math.min(d.slMax, c.resources.sl + addSl);
+  addLog('Hồi phục', `Nghỉ ngắn 10 phút: MP +${addMp}, TL +${addTl}, SL +${addSl}.`);
+  touchChar(); VFX.sound('heal');
+  VFX.float(`+MP ${addMp} · +TL ${addTl} · +SL ${addSl}`, 'var(--jade)');
+  VFX.toast('Hoàn tất Nghỉ ngắn (10 phút)!', 'jade');
+  render();
+}
+
+function doLongRest() {
+  const c = APP.char, d = computeDerived(c);
+  const addHp = Math.max(1, Math.floor(d.hpMax * 0.25));
+  c.resources.hp = Math.min(d.hpMax, c.resources.hp + addHp);
+  c.resources.mp = d.mpMax; c.resources.tl = d.tlMax; c.resources.sl = d.slMax;
+  c.cultivation.todayMedHours = 0;
+  addLog('Hồi phục', `Nghỉ dài 8 giờ: HP +${addHp}, MP/TL/SL hồi đầy.`);
+  touchChar(); VFX.sound('heal'); VFX.qiWave();
+  VFX.float(`+HP ${addHp} · MP/TL/SL ĐẦY`, 'var(--jade)');
+  VFX.toast('Hoàn tất Nghỉ dài toàn diện (8 giờ)!', 'jade');
+  render();
+}
+
+// Nút hợp nhất duy nhất: Tĩnh tọa 8 giờ (Bước 3 §6.3 + Bước 4 §4.6.3)
+function doMeditate8h() {
+  const c = APP.char, d = computeDerived(c);
+  const addHp = Math.max(1, Math.floor(d.hpMax * 0.10));
+  const addTl = Math.max(1, Math.floor(d.tlMax * 0.50));
+  const addSl = Math.max(1, Math.floor(d.slMax * 0.50));
+  c.resources.hp = Math.min(d.hpMax, c.resources.hp + addHp);
+  c.resources.mp = d.mpMax;
+  c.resources.tl = Math.min(d.tlMax, c.resources.tl + addTl);
+  c.resources.sl = Math.min(d.slMax, c.resources.sl + addSl);
+
+  const remHours = Math.max(0, 8 - Number(c.cultivation.todayMedHours || 0));
+  const gainTick = Math.round(d.dailyTick * (remHours > 0 ? remHours / 8 : 1));
+  c.tvTick = Number(c.tvTick || 0) + gainTick;
+  c.cultivation.todayMedHours = 0; // hoàn tất chu kỳ ngày mới
+
+  addLog('Tĩnh tọa 8 giờ', `Hồi HP +${addHp}, MP đầy, TL +${addTl}, SL +${addSl} & nhận +${fmtTvExact(gainTick)} TV${d.dailyCapped?' (chạm trần 0,03%)':''}.`);
+  touchChar(); VFX.sound('meditate'); VFX.qiWave();
+  VFX.float(`+${fmtTv(gainTick)} TV · MP ĐẦY · +HP ${addHp}`, 'var(--gold-bright)');
+  VFX.toast(`Tĩnh tọa 8 giờ hoàn tất (+${fmtTvExact(gainTick)} TV)!`, 'jade');
+  render();
+}
+
+function doMeditatePartial() {
+  const h = Math.min(7, Math.max(1, Number(APP.ui.medHours)||1));
+  const c = APP.char, d = computeDerived(c);
+  const prev = Number(c.cultivation.todayMedHours || 0);
+  const used = Math.min(h, Math.max(0, 8 - prev));
+  if (used <= 0) { VFX.toast('Hôm nay đã đủ 8 giờ đả tọa!', 'danger'); return; }
+  const gainTick = Math.round(d.dailyTick * (used / 8));
+  c.tvTick = Number(c.tvTick || 0) + gainTick;
+  c.cultivation.todayMedHours = prev + used;
+
+  let extraMsg = '';
+  if (c.cultivation.todayMedHours >= 8) {
+    const addHp = Math.max(1, Math.floor(d.hpMax * 0.10));
+    const addTl = Math.max(1, Math.floor(d.tlMax * 0.50));
+    const addSl = Math.max(1, Math.floor(d.slMax * 0.50));
+    c.resources.hp = Math.min(d.hpMax, c.resources.hp + addHp);
+    c.resources.mp = d.mpMax;
+    c.resources.tl = Math.min(d.tlMax, c.resources.tl + addTl);
+    c.resources.sl = Math.min(d.slMax, c.resources.sl + addSl);
+    c.cultivation.todayMedHours = 0;
+    extraMsg = ' (Đủ 8 giờ -> kích hoạt gói hồi phục Tĩnh tọa!)';
+    VFX.qiWave(); VFX.sound('meditate');
+  } else {
+    VFX.sound('bell');
+  }
+  addLog('Đả tọa', `Đả tọa ${used} giờ: +${fmtTvExact(gainTick)} TV${extraMsg}`);
+  touchChar();
+  VFX.float(`+${fmtTvExact(gainTick)} TV`, 'var(--jade)');
+  VFX.toast(`Đã đả tọa ${used} giờ (+${fmtTvExact(gainTick)} TV)${extraMsg}`, 'jade');
+  render();
+}
+
+function applyDamageFromCalc() {
+  const c = APP.char, d = computeDerived(c);
+  const sim = simulateDamage8Steps(c, d, APP.ui.dmg);
+  if (sim.absorbed > 0) applyShieldDamage(c.shields, sim.absorbed);
+  c.resources.hp = sim.hpAfter;
+  addLog('Chiến đấu', `Nhận ${sim.raw} ST ${APP.ui.dmg.dmgType} -> Hộ Thể chắn ${sim.absorbed}${sim.isShatter?' [PHÁ TOÁI]':''}${sim.isCrit?' [CHÍ MẠNG]':''} -> Trừ ${sim.finalDmg} HP (còn ${sim.hpAfter}/${d.hpMax}).`);
+  touchChar();
+
+  if (sim.isShatter || sim.isCrit || sim.directDeath || sim.entersCrit) {
+    VFX.sound('shatter'); VFX.shake();
+  } else {
+    VFX.sound('tick');
+  }
+  VFX.float(`-${sim.finalDmg} HP${sim.isShatter?' · PHÁ TOÁI!':''}`, 'var(--danger)');
+
+  if (sim.directDeath) VFX.toast('CẢNH BÁO TỬ VONG TRỰC TIẾP! (Bước 3 §8.5)', 'danger');
+  else if (sim.entersCrit) VFX.toast('HP VỀ 0 — NGUY CẤP! Hãy gieo Kiểm định Sinh Tồn (1d20 + B_CC, DC 10).', 'danger');
+  else if (sim.inj) VFX.toast(`Phát sinh thương thế: ${sim.inj}`, 'danger');
+  render();
+}
+
+function triggerBreakthrough() {
+  const c = APP.char, d = computeDerived(c);
+  const bt = computeBreakthrough(c, d, APP.ui.btPrep);
+  if (!bt) return;
+  const statLabel = bt.statKeys.map(k => STATS.find(s=>s.key===k)?.abbr).join('+');
+  openDiceModal({
+    title: `Xung Kích: ${d.realm.name} → ${d.nextRealm.name}`,
+    count: 1, sides: 20, extra: bt.totalMod, dc: bt.dc,
+    onResolve: (res) => {
+      const j = judgeBreakthrough(res.rolls[0], res.total, bt.dc);
+      if (j.ok) {
+        const oldMajor = d.realm.major;
+        c.realmIdx = d.nextRealm.idx;
+        c.seals = { meditateDone:false, meditateNote:'', questDone:false, questNote:'' };
+        const majorJump = d.nextRealm.major > oldMajor;
+        if (majorJump) c.statGrowthPoints = (Number(c.statGrowthPoints)||0) + 2;
+        const nd = computeDerived(c);
+        c.resources = { hp:nd.hpMax, mp:nd.mpMax, tl:nd.tlMax, sl:nd.slMax };
+        addLog('Đột phá', `${j.grade} (${res.total}/${bt.dc}) -> Tiến cảnh ${d.nextRealm.name}!${majorJump?' (+2 điểm tăng trưởng chỉ số)':''}`);
+        touchChar();
+        VFX.sound('breakthrough');
+        VFX.goldBurst(`ĐỘT PHÁ ${d.nextRealm.name.toUpperCase()}!`, `${j.grade}${majorJump?' · Nhận +2 điểm tăng trưởng chỉ số!':''}`);
+      } else {
+        addLog('Đột phá', `${j.grade} (${res.total}/${bt.dc}) tại mốc ${d.realm.name}. Bảo lưu TV & Song Ấn.`);
+        touchChar();
+        VFX.sound('shatter'); VFX.shake();
+        VFX.toast(`${j.grade}: ${j.detail}`, 'danger');
+      }
+      render();
+    }
+  });
+}
+
+// ============================================================
+// 7. GIAO DIỆN CHÍNH & RENDERER
+// ============================================================
+function toggleTheme() {
+  APP.settings.theme = APP.settings.theme === 'dark' ? 'light' : 'dark';
+  saveSettings();
+  VFX.sound('bell');
+  VFX.toast(APP.settings.theme === 'dark' ? 'Chuyển sang Huyền Mực Ngọc Giản (Tối)' : 'Chuyển sang Bạch Ngọc Đan Quyển (Sáng)');
+  render();
+}
+function toggleSound() {
+  APP.settings.soundOn = !APP.settings.soundOn;
+  saveSettings();
+  if (APP.settings.soundOn) VFX.sound('bell');
+  VFX.toast(APP.settings.soundOn ? 'Đã bật âm thanh Quẻ Bàn' : 'Đã tắt âm thanh');
+  render();
+}
+
+function render() {
+  const root = document.getElementById('appRoot');
+  if (!root) return;
+  if (APP.view === 'entry') root.innerHTML = renderEntryView();
+  else if (APP.view === 'wizard') root.innerHTML = renderWizardView();
+  else root.innerHTML = renderSheetView();
+  renderModal();
+}
+
+function renderHeaderOnly() {
+  const el = document.getElementById('stickyHeaderSlot');
+  if (el && APP.view === 'sheet' && APP.char) {
+    el.innerHTML = buildStickyHeader(APP.char, computeDerived(APP.char));
+  }
+}
+
+function renderEntryView() {
+  const saved = getLocalIndex();
+  return `
+  <div style="max-width:780px;margin:26px auto;padding:0 14px;">
+    <div class="between" style="margin-bottom:14px;">
+      <div class="row">
+        <div class="char-emblem font-serif">仙</div>
+        <div>
+          <div class="font-serif" style="font-size:21px;font-weight:800;color:var(--gold);">TIÊN ĐỒ VÔ TẬN</div>
+          <div class="muted">Ngọc Giản Nhân Vật · Bộ Luật Hoàn Chỉnh Bước 1–4 FINAL</div>
+        </div>
+      </div>
+      <div class="row">
+        <button class="btn-icon" title="Sáng / Tối" onclick="toggleTheme()">${APP.settings.theme==='dark'?'☀':'☾'}</button>
+        <button class="btn-icon" title="Âm thanh" onclick="toggleSound()">${APP.settings.soundOn?'🔊':'🔇'}</button>
+      </div>
+    </div>
+
+    <div class="card stack" style="margin-bottom:14px;">
+      <div class="card-title"><span>✦ Mở Hồ Sơ Nhân Vật / Đồng Bộ Google Sheet GM</span></div>
+      <div class="grid-2">
+        <div>
+          <label class="fl">Mã nhân vật bí mật</label>
+          <input id="entryCode" placeholder="VD: TDVT-A7K9-M2X4" value="" />
+        </div>
+        <div>
+          <label class="fl">Link Web App Apps Script của GM (tùy chọn)</label>
+          <input id="entryApi" placeholder="https://script.google.com/macros/s/.../exec" value="${esc(APP.settings.apiUrl||'')}" />
+        </div>
+      </div>
+      <div class="row">
+        <button class="btn-gold" onclick="entryLoadByCode()">☁ Mở / Tải từ Sheet GM</button>
+        <button class="btn-jade" onclick="startWizard()">✦ Tạo Nhân Vật Mới (Wizard 5 bước)</button>
+        <button onclick="openDemoChar()">⚔ Mở Nhân Vật Mẫu Thử Ngay</button>
+      </div>
+      <div class="muted">Mẹo: GM chỉ cần gửi đường link dạng <code>?api=LINK_SCRIPT&amp;code=MA_NV</code> là người chơi bấm 1 chạm vào thẳng nhân vật trên iPhone/PC.</div>
+    </div>
+
+    ${saved.length ? `
+    <div class="card">
+      <div class="card-title"><span>📜 Hồ Sơ Đã Lưu Trên Máy Này</span></div>
+      ${saved.map(x => `
+        <div class="between item-box" style="margin-bottom:8px;">
+          <div>
+            <strong>${esc(x.name)}</strong> <span class="badge badge-gold">${esc(x.realm)}</span>
+            <div class="muted">Mã: <code>${esc(x.code)}</code> · Lưu lúc ${new Date(x.updatedAt).toLocaleString('vi-VN')}</div>
+          </div>
+          <div class="row">
+            <button class="btn-sm btn-gold" onclick="openLocalCode('${esc(x.code)}')">Mở</button>
+            <button class="btn-sm btn-danger" onclick="deleteLocalCode('${esc(x.code)}')">Xóa</button>
+          </div>
+        </div>
+      `).join('')}
+    </div>` : ''}
+  </div>`;
+}
+
+async function entryLoadByCode() {
+  const code = (document.getElementById('entryCode')?.value || '').trim();
+  const api = (document.getElementById('entryApi')?.value || '').trim();
+  if (api !== APP.settings.apiUrl) { APP.settings.apiUrl = api; saveSettings(); }
+  if (!code) { VFX.toast('Hãy nhập mã nhân vật hoặc bấm Tạo Nhân Vật Mới.', 'danger'); return; }
+  const local = loadCharLocal(code);
+  const cloud = api ? await loadFromCloud(code) : null;
+  if (cloud && local && (cloud.updatedAt||0) > (local.updatedAt||0)) {
+    APP.char = cloud; saveCharLocal(cloud); VFX.toast('Đã tải bản mới nhất từ Google Sheet!', 'jade');
+  } else if (cloud && !local) {
+    APP.char = cloud; saveCharLocal(cloud); VFX.toast('Đã tải hồ sơ từ Google Sheet!', 'jade');
+  } else if (local) {
+    APP.char = local; VFX.toast('Đã mở hồ sơ từ bộ nhớ máy.', 'jade');
+  } else {
+    VFX.toast('Không tìm thấy mã này. Hãy kiểm tra lại hoặc tạo nhân vật mới.', 'danger'); return;
+  }
+  APP.view = 'sheet'; APP.tab = 'overview'; render();
+}
+function openLocalCode(code) {
+  const c = loadCharLocal(code); if (!c) return;
+  APP.char = c; APP.view = 'sheet'; APP.tab = 'overview';
+  VFX.sound('bell'); render();
+  if (APP.settings.apiUrl && navigator.onLine) {
+    loadFromCloud(code, true).then(cl => {
+      if (cl && (cl.updatedAt||0) > (APP.char.updatedAt||0)) openConflictModal(cl.updatedAt, cl);
+    });
+  }
+}
+function deleteLocalCode(code) {
+  if (!confirm(`Xóa bản lưu cục bộ của mã ${code} trên máy này? (Không xóa trên Google Sheet)`)) return;
+  localStorage.removeItem(LS_CHAR(code));
+  localStorage.setItem(LS_INDEX, JSON.stringify(getLocalIndex().filter(x => x.code !== code)));
+  render();
+}
+function openDemoChar() {
+  APP.char = makeDemoChar(); saveCharLocal(APP.char);
+  APP.view = 'sheet'; APP.tab = 'overview';
+  VFX.sound('breakthrough'); VFX.qiWave();
+  VFX.toast('Đã nạp nhân vật mẫu Lâm Thanh Huyền (Luyện Khí tầng 7)!', 'jade');
+  render();
+}
+
+// ============================================================
+// 8. WIZARD 5 BƯỚC TẠO NHÂN VẬT CHUẨN BƯỚC 1–4
+// ============================================================
+function startWizard() {
+  APP.wizard = {
+    step: 1, statMode: 'std', // std | pb | roll
+    stdAssign: { ld:12, tp:14, cc:13, kh:15, nt:10, tt:10, tc:8 },
+    pbStats: { ld:10, tp:12, cc:12, kh:14, nt:12, tt:10, tc:10 },
+    rollStats: { ld:10, tp:10, cc:10, kh:10, nt:10, tt:10, tc:10 },
+    rolledPool: [],
+    data: makeBlankChar()
+  };
+  APP.view = 'wizard'; render();
+}
+function wizPbUsed() {
+  return STATS.reduce((a,s) => a + (POINT_BUY_COST[APP.wizard.pbStats[s.key]] ?? 0), 0);
+}
+function wizRoll4d6() {
+  const pool = [];
+  for (let i=0;i<7;i++) {
+    const r = [1,2,3,4].map(()=>Math.floor(Math.random()*6)+1).sort((a,b)=>a-b);
+    pool.push({ raw:r, sum: r[1]+r[2]+r[3] });
+  }
+  APP.wizard.rolledPool = pool;
+  STATS.forEach((s,i) => APP.wizard.rollStats[s.key] = pool[i].sum);
+  VFX.sound('bell'); VFX.toast('Đã gieo 7 bộ 4d6 bỏ viên thấp nhất!', 'jade');
+  render();
+}
+function renderWizardView() {
+  const w = APP.wizard, c = w.data;
+  const activeStats = w.statMode==='std' ? w.stdAssign : (w.statMode==='pb' ? w.pbStats : w.rollStats);
+  c.stats = Object.assign({}, activeStats);
+  const d = computeDerived(c);
+  const pbLeft = 29 - wizPbUsed();
+
+  let body = '';
+  if (w.step === 1) {
+    body = `
+      <div class="grid-2">
+        <div><label class="fl">Tên nhân vật</label><input value="${esc(c.name)}" oninput="APP.wizard.data.name=this.value" /></div>
+        <div><label class="fl">Đạo hiệu</label><input value="${esc(c.title)}" oninput="APP.wizard.data.title=this.value" placeholder="VD: Thanh Vân Tử" /></div>
+        <div><label class="fl">Tuổi khởi điểm</label><input type="number" value="${c.age}" oninput="APP.wizard.data.age=Number(this.value)||18" /></div>
+        <div><label class="fl">Giới tính</label><input value="${esc(c.gender)}" oninput="APP.wizard.data.gender=this.value" /></div>
+        <div><label class="fl">Xuất thân</label><input value="${esc(c.origin)}" oninput="APP.wizard.data.origin=this.value" placeholder="Hàn môn, Thế gia..." /></div>
+        <div><label class="fl">Tông môn / Thế lực</label><input value="${esc(c.sect)}" oninput="APP.wizard.data.sect=this.value" /></div>
+        <div><label class="fl">Đạo lộ chủ đạo</label>
+          <select onchange="APP.wizard.data.path=this.value;render()">
+            ${DAO_PATHS.map(p=>`<option ${c.path===p?'selected':''}>${p}</option>`).join('')}
+          </select>
+        </div>
+        ${c.path==='Ma tu' ? `
+        <div><label class="fl">Hướng Ma đạo (Bước 2 §9.5.1)</label>
+          <select onchange="APP.wizard.data.maBranch=this.value">
+            <option value="Hồn tu" ${c.maBranch==='Hồn tu'?'selected':''}>Hồn tu (bao gồm truyền thừa Quỷ tu)</option>
+            <option value="Độc tu" ${c.maBranch==='Độc tu'?'selected':''}>Độc tu</option>
+          </select>
+        </div>` : `<div><label class="fl">Phương pháp đặc biệt (nếu có)</label><input value="${esc(c.specialTradition)}" oninput="APP.wizard.data.specialTradition=this.value" placeholder="VD: Quỷ tu, Song tu..." /></div>`}
+      </div>`;
+  } else if (w.step === 2) {
+    body = `
+      <div class="row" style="margin-bottom:12px;">
+        <button class="btn-sm ${w.statMode==='std'?'btn-gold':''}" onclick="APP.wizard.statMode='std';render()">Bộ Chuẩn (15,14,13,12,10,10,8)</button>
+        <button class="btn-sm ${w.statMode==='pb'?'btn-gold':''}" onclick="APP.wizard.statMode='pb';render()">Mua Điểm (29 điểm, 8–15)</button>
+        <button class="btn-sm ${w.statMode==='roll'?'btn-gold':''}" onclick="APP.wizard.statMode='roll';render()">Gieo 4d6 bỏ thấp nhất</button>
+      </div>
+      ${w.statMode==='pb' ? `<div class="badge ${pbLeft<0?'badge-danger':'badge-jade'}" style="margin-bottom:10px;">Điểm mua còn lại: ${pbLeft} / 29</div>` : ''}
+      ${w.statMode==='roll' ? `<div class="row" style="margin-bottom:10px;"><button class="btn-jade btn-sm" onclick="wizRoll4d6()">🎲 Gieo 7 bộ 4d6 bỏ thấp</button> <span class="muted">${w.rolledPool.map(p=>p.sum).join(' · ')}</span></div>` : ''}
+      <div class="grid-7">
+        ${STATS.map(s => {
+          const v = activeStats[s.key];
+          return `<div class="stat-box">
+            <div class="muted">${s.abbr}</div>
+            <div style="font-size:12px;font-weight:700;">${s.name}</div>
+            <div class="stat-mod">${fmtS(mod(v))}</div>
+            ${w.statMode==='pb' ? `
+              <div class="row" style="justify-content:center;gap:4px;">
+                <button class="btn-xs" onclick="APP.wizard.pbStats.${s.key}=Math.max(8,APP.wizard.pbStats.${s.key}-1);render()">−</button>
+                <strong>${v}</strong>
+                <button class="btn-xs" onclick="APP.wizard.pbStats.${s.key}=Math.min(15,APP.wizard.pbStats.${s.key}+1);render()">+</button>
+              </div>
+              <div class="muted">Giá: ${POINT_BUY_COST[v]}đ</div>
+            ` : `
+              <input type="number" min="3" max="20" value="${v}" style="text-align:center;padding:4px;" onchange="APP.wizard.${w.statMode==='std'?'stdAssign':'rollStats'}.${s.key}=Math.min(20,Math.max(3,Number(this.value)||10));render()" />
+            `}
+          </div>`;
+        }).join('')}
+      </div>`;
+  } else if (w.step === 3) {
+    const els = c.spiritRoot.elements || [];
+    body = `
+      <div class="stack">
+        <div>
+          <label class="fl">Chọn thuộc tính Linh Căn (1 đến 5 thuộc tính — hệ số tính theo số lượng)</label>
+          <div class="row">
+            ${SPIRIT_ELEMENTS.map(el => {
+              const on = els.includes(el);
+              return `<button class="btn-sm ${on?'btn-gold':''}" onclick="wizToggleRoot('${el}')">${on?'✓ ':''}${el}</button>`;
+            }).join('')}
+          </div>
+          <div style="margin-top:8px;" class="badge badge-jade">Kết quả: ${d.rootMeta.name} (${d.rootCount} thuộc tính) · Hệ số hấp thu ×${d.rootMeta.factor.toFixed(2)}</div>
+        </div>
+        <div class="grid-3">
+          <div><label class="fl">Căn Cơ (5 bậc)</label>
+            <select onchange="APP.wizard.data.foundationTier=Number(this.value);render()">
+              ${FOUNDATION_TIERS.map(f=>`<option value="${f.tier}" ${c.foundationTier===f.tier?'selected':''}>Bậc ${f.tier}: ${f.name} (${fmtS(f.mod)})</option>`).join('')}
+            </select>
+          </div>
+          <div><label class="fl">Thể chất / Đạo thể</label><input value="${esc(c.physique)}" oninput="APP.wizard.data.physique=this.value" /></div>
+          <div><label class="fl">Thiên phú / Đặc tính</label><input value="${esc(c.talent)}" oninput="APP.wizard.data.talent=this.value" /></div>
+        </div>
+      </div>`;
+  } else if (w.step === 4) {
+    const mm = c.methods[0];
+    body = `
+      <div class="grid-2">
+        <div><label class="fl">Cảnh giới khởi điểm</label>
+          <select onchange="APP.wizard.data.realmIdx=Number(this.value);APP.wizard.data.tvTick=tvToTick(REALMS[this.value].tvTotal);render()">
+            ${REALMS.map(r=>`<option value="${r.idx}" ${c.realmIdx===r.idx?'selected':''}>${r.name} (TV mốc ${r.tvTotal.toLocaleString('vi-VN')})</option>`).join('')}
+          </select>
+        </div>
+        <div><label class="fl">Tên công pháp chủ tu</label><input value="${esc(mm.name)}" oninput="APP.wizard.data.methods[0].name=this.value" /></div>
+        <div><label class="fl">Tương hợp công pháp (5 mức)</label>
+          <select onchange="APP.wizard.data.cultivation.compat=this.value;render()">
+            ${COMPAT_LEVELS.map(x=>`<option value="${x.key}" ${c.cultivation.compat===x.key?'selected':''}>${x.label}</option>`).join('')}
+          </select>
+        </div>
+        <div><label class="fl">Chỉ số chủ tu (cho đột phá Tiểu/Trung)</label>
+          <select onchange="APP.wizard.data.cultivation.breakthroughStat=this.value">
+            ${STATS.map(s=>`<option value="${s.key}" ${c.cultivation.breakthroughStat===s.key?'selected':''}>${s.name} (${s.abbr})</option>`).join('')}
+          </select>
+        </div>
+      </div>`;
+  } else {
+    body = `
+      <div class="stack">
+        <div class="item-box">
+          <div class="between">
+            <div><strong style="font-size:17px;color:var(--gold);">${esc(c.name)}</strong> ${c.title?`<span class="muted">(${esc(c.title)})</span>`:''}</div>
+            <span class="badge badge-gold">${d.realm.name}</span>
+          </div>
+          <div class="muted" style="margin-top:4px;">${esc(c.path)} · ${d.rootMeta.name} (${(c.spiritRoot.elements||[]).join(', ')}) · Căn cơ ${FOUNDATION_TIERS[c.foundationTier-1].name}</div>
+          <div class="divider"></div>
+          <div class="grid-4">
+            <div><div class="muted">HP tối đa</div><strong style="color:var(--hp);font-size:16px;">${d.hpMax}</strong></div>
+            <div><div class="muted">MP tối đa</div><strong style="color:var(--mp);font-size:16px;">${d.mpMax}</strong></div>
+            <div><div class="muted">TL tối đa</div><strong style="color:var(--tl);font-size:16px;">${d.tlMax}</strong></div>
+            <div><div class="muted">SL tối đa</div><strong style="color:var(--sl);font-size:16px;">${d.slMax}</strong></div>
+            <div><div class="muted">CL tối đa</div><strong>${d.clMax}</strong></div>
+            <div><div class="muted">Né Tránh</div><strong>${d.evasion}</strong></div>
+            <div><div class="muted">TĐC thực tế</div><strong>${d.speedFinal}m (${d.realm.move})</strong></div>
+            <div><div class="muted">Tuổi thọ</div><strong>${c.age}/${d.lifeMax} năm</strong></div>
+          </div>
+        </div>
+        <div>
+          <label class="fl">Mã Nhân Vật Bí Mật (Dùng để đồng bộ Google Sheet GM — hãy lưu lại!)</label>
+          <div class="row">
+            <input value="${esc(c.code)}" oninput="APP.wizard.data.code=this.value.trim()" style="flex:1;" />
+            <button class="btn-sm" onclick="APP.wizard.data.code=genCharCode();render()">↻ Tạo mã khác</button>
+          </div>
+        </div>
+      </div>`;
+  }
+
+  return `
+  <div style="max-width:860px;margin:22px auto;padding:0 14px;">
+    <div class="between" style="margin-bottom:12px;">
+      <div class="font-serif" style="font-size:19px;font-weight:800;color:var(--gold);">✦ Khởi Tạo Ngọc Giản Nhân Vật (5 Bước)</div>
+      <button class="btn-sm" onclick="APP.view='entry';render()">← Quay lại</button>
+    </div>
+    <div class="wizard-steps">
+      ${['1. Thân phận','2. 7 Chỉ số','3. Tư chất','4. Cảnh giới','5. Hoàn tất'].map((t,i)=>
+        `<div class="wizard-step-dot ${w.step===i+1?'active':(w.step>i+1?'done':'')}">${t}</div>`
+      ).join('')}
+    </div>
+    <div class="card">
+      ${body}
+      <div class="divider"></div>
+      <div class="between">
+        <button ${w.step===1?'disabled':''} onclick="APP.wizard.step--;render()">← Bước trước</button>
+        ${w.step<5
+          ? `<button class="btn-gold" onclick="if(APP.wizard.step===2&&APP.wizard.statMode==='pb'&&wizPbUsed()>29){VFX.toast('Vượt quá 29 điểm mua!','danger');return;}APP.wizard.step++;render()">Bước tiếp →</button>`
+          : `<button class="btn-jade" onclick="finishWizard()">✦ Khai Mở Ngọc Giản!</button>`}
+      </div>
+    </div>
+  </div>`;
+}
+function wizToggleRoot(el) {
+  const arr = APP.wizard.data.spiritRoot.elements;
+  const i = arr.indexOf(el);
+  if (i >= 0) { if (arr.length > 1) arr.splice(i,1); }
+  else if (arr.length < 5) arr.push(el);
+  else VFX.toast('Tối đa 5 thuộc tính Linh Căn.', 'danger');
+  render();
+}
+function finishWizard() {
+  const c = APP.wizard.data;
+  const d = computeDerived(c);
+  c.resources = { hp:d.hpMax, mp:d.mpMax, tl:d.tlMax, sl:d.slMax };
+  c.logs = [{ time: new Date().toLocaleString('vi-VN'), type:'Khởi tạo', msg:`Khai mở hồ sơ ${c.name} (${d.realm.name}).` }];
+  APP.char = c; saveCharLocal(c);
+  APP.view = 'sheet'; APP.tab = 'overview';
+  VFX.sound('breakthrough'); VFX.goldBurst('KHAI MỞ NGỌC GIẢN!', `${c.name} · ${d.realm.name}`);
+  if (APP.settings.apiUrl) syncToCloud(false, true);
+  render();
+}
+
+// ============================================================
+// 9. STICKY HEADER & 5 TAB CHÍNH
+// ============================================================
+function buildStickyHeader(c, d) {
+  const cloudMap = {
+    idle: ['☁ Lưu mây', ''], syncing: ['⟳ Đang lưu...', 'badge-gold'],
+    ok: ['✓ Đã lưu mây', 'badge-jade'], offline: ['⚠ Ngoại tuyến', ''], error: ['! Lỗi đồng bộ', 'badge-danger']
+  };
+  const [cLabel, cCls] = cloudMap[APP.cloudStatus] || cloudMap.idle;
+  const resItems = [
+    {k:'hp',lbl:'HP',cur:c.resources.hp,max:d.hpMax,col:'var(--hp)',dep:c.resources.hp<=0},
+    {k:'mp',lbl:'MP',cur:c.resources.mp,max:d.mpMax,col:'var(--mp)',dep:c.resources.mp<=0},
+    {k:'tl',lbl:'TL',cur:c.resources.tl,max:d.tlMax,col:'var(--tl)',dep:c.resources.tl<=0},
+    {k:'sl',lbl:'SL',cur:c.resources.sl,max:d.slMax,col:'var(--sl)',dep:c.resources.sl<=0},
+    {k:'shield',lbl:'Hộ Thể',cur:d.shield.totalCur,max:d.shield.totalMax,col:'var(--shield)',dep:false},
+    {k:'cl',lbl:'CL (Tải)',cur:d.clUsed,max:d.clMax,col:d.clFree<0?'var(--danger)':'var(--gold)',dep:d.clFree<0}
+  ];
+  const tabs = [
+    {id:'overview',lbl:'1. Tổng Quan'},
+    {id:'cultivation',lbl:'2. Tu Luyện & Đột Phá'},
+    {id:'combat',lbl:'3. Chiến Đấu & Sát Thương'},
+    {id:'arts',lbl:'4. Công Pháp & Nghề'},
+    {id:'bag',lbl:'5. Trang Bị, NPC & Log'}
+  ];
+  return `
+  <div class="header-inner">
+    <div class="between">
+      <div class="row" style="min-width:0;flex:1;">
+        <div class="char-emblem font-serif">${esc((c.name||'仙')[0])}</div>
+        <div style="min-width:0;">
+          <div style="font-size:16px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">
+            ${esc(c.name)} ${c.title?`<span class="muted" style="font-weight:500;">· ${esc(c.title)}</span>`:''}
+          </div>
+          <div class="row" style="gap:5px;margin-top:2px;">
+            <span class="badge badge-gold">${d.realm.name}</span>
+            <span class="badge">${esc(c.path)}</span>
+            ${d.depleted.length?`<span class="badge badge-danger badge-pulse">Suy kiệt (${d.depleted.length})</span>`:''}
+            ${c.injury?.tier?`<span class="badge badge-danger">Thương: ${esc(c.injury.tier)}</span>`:''}
+          </div>
+        </div>
+      </div>
+      <div class="row" style="gap:6px;">
+        <button class="btn-sm btn-gold" onclick="openDiceModal()">☯ Quẻ Bàn</button>
+        <button class="btn-sm ${cCls}" onclick="syncToCloud(false,false)">${cLabel}</button>
+        <button class="btn-icon" title="Chuyển Sáng / Tối" onclick="toggleTheme()">${APP.settings.theme==='dark'?'☀':'☾'}</button>
+        <button class="btn-icon" title="Âm thanh" onclick="toggleSound()">${APP.settings.soundOn?'🔊':'🔇'}</button>
+        <button class="btn-icon" title="Cài đặt & Đồng bộ" onclick="openSettingsModal()">⚙</button>
+      </div>
+    </div>
+
+    <div class="res-strip">
+      ${resItems.map(r => {
+        const pct = r.max > 0 ? Math.min(100, Math.max(0, (r.cur/r.max)*100)) : 0;
+        const click = r.k==='cl' ? "switchTab('arts')" : (r.k==='shield' ? "switchTab('combat')" : `openQuickResModal('${r.k}')`);
+        return `<div class="res-pill ${r.dep?'depleted':''}" onclick="${click}" title="Bấm để chỉnh nhanh ${r.lbl}">
+          <div class="res-pill-top"><span style="color:${r.col}">${r.lbl}</span><span>${r.cur}/${r.max}</span></div>
+          <div class="res-bar-track"><div class="res-bar-fill" style="width:${pct}%;background:${r.col};"></div></div>
+        </div>`;
+      }).join('')}
+    </div>
+
+    <div class="nav-tabs">
+      ${tabs.map(t => `<button class="nav-tab ${APP.tab===t.id?'active':''}" onclick="switchTab('${t.id}')">${t.lbl}</button>`).join('')}
+    </div>
+  </div>`;
+}
+
+function switchTab(id) { APP.tab = id; render(); }
+
+function renderSheetView() {
+  const c = APP.char, d = computeDerived(c);
+  let content = '';
+  if (APP.tab === 'overview') content = renderTabOverview(c, d);
+  else if (APP.tab === 'cultivation') content = renderTabCultivation(c, d);
+  else if (APP.tab === 'combat') content = renderTabCombat(c, d);
+  else if (APP.tab === 'arts') content = renderTabArts(c, d);
+  else content = renderTabBag(c, d);
+
+  return `
+    <header class="sticky-header" id="stickyHeaderSlot">${buildStickyHeader(c, d)}</header>
+    <main class="container tab-panel">${content}</main>`;
+}
+
+// --- TAB 1: TỔNG QUAN & CHỈ SỐ ---
+function renderTabOverview(c, d) {
+  return `
+  <div class="stack">
+    <div class="card">
+      <div class="between">
+        <div class="row">
+          <span class="badge badge-jade">Hồi phục & Tĩnh tọa nhanh</span>
+          <span class="muted">Tĩnh tọa 8 giờ tự đồng bộ cả gói hồi phục + TV đả tọa</span>
+        </div>
+        <div class="row">
+          <button class="btn-sm" onclick="doShortRest()">🍵 Nghỉ ngắn (10p)</button>
+          <button class="btn-sm" onclick="doLongRest()">🌙 Nghỉ dài (8h)</button>
+          <button class="btn-sm btn-jade" onclick="doMeditate8h()">✦ Tĩnh tọa (8h)</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        <span>✦ 7 Chỉ Số Gốc (Bấm vào Bổ Chính để gieo D20 ngay)</span>
+        ${c.statGrowthPoints>0 ? `<span class="badge badge-gold">Điểm tăng trưởng chưa dùng: +${c.statGrowthPoints}</span>` : ''}
+      </div>
+      <div class="grid-7">
+        ${STATS.map(s => `
+          <div class="stat-box">
+            <div class="muted">${s.abbr}</div>
+            <div style="font-size:12px;font-weight:700;">${s.name}</div>
+            <div class="stat-mod" style="cursor:pointer;" title="Gieo 1d20 + ${s.abbr}" onclick="openDiceModal({title:'Kiểm định ${s.name}',statKey:'${s.key}'})">${fmtS(d.m[s.key])}</div>
+            <div class="row" style="justify-content:center;gap:4px;">
+              <button class="btn-xs" onclick="changeStat('${s.key}',-1)">−</button>
+              <strong style="min-width:22px;">${c.stats[s.key]}</strong>
+              <button class="btn-xs" onclick="changeStat('${s.key}',1)">+</button>
+            </div>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-title"><span>📜 Thân Phận & Tư Chất</span></div>
+        <div class="grid-2" style="gap:9px;">
+          <div><label class="fl">Tên nhân vật</label><input value="${esc(c.name)}" onchange="APP.char.name=this.value;touchChar();render()" /></div>
+          <div><label class="fl">Đạo hiệu</label><input value="${esc(c.title)}" onchange="APP.char.title=this.value;touchChar();render()" /></div>
+          <div><label class="fl">Đạo lộ</label>
+            <select onchange="APP.char.path=this.value;touchChar();render()">
+              ${DAO_PATHS.map(p=>`<option ${c.path===p?'selected':''}>${p}</option>`).join('')}
+            </select>
+          </div>
+          <div><label class="fl">Tông môn / Thế lực</label><input value="${esc(c.sect)}" onchange="APP.char.sect=this.value;touchChar()" /></div>
+          <div><label class="fl">Tuổi hiện tại / Tuổi thọ tối đa</label>
+            <div class="row">
+              <input type="number" value="${c.age}" style="width:74px;" onchange="APP.char.age=Number(this.value)||18;touchChar();render()" />
+              <span class="badge ${d.lifeRem<=15?'badge-danger':'badge-jade'}">Còn ${d.lifeRem} / ${d.lifeMax} năm</span>
+            </div>
+          </div>
+          <div><label class="fl">Căn Cơ (5 bậc)</label>
+            <select onchange="APP.char.foundationTier=Number(this.value);touchChar();render()">
+              ${FOUNDATION_TIERS.map(f=>`<option value="${f.tier}" ${c.foundationTier===f.tier?'selected':''}>${f.name} (${fmtS(f.mod)})</option>`).join('')}
+            </select>
+          </div>
+          <div><label class="fl">Thể chất / Đạo thể</label><input value="${esc(c.physique)}" onchange="APP.char.physique=this.value;touchChar()" /></div>
+          <div><label class="fl">Thiên phú</label><input value="${esc(c.talent)}" onchange="APP.char.talent=this.value;touchChar()" /></div>
+        </div>
+        <div class="divider"></div>
+        <label class="fl">Linh Căn: ${d.rootMeta.name} (×${d.rootMeta.factor.toFixed(2)})</label>
+        <div class="row">
+          ${SPIRIT_ELEMENTS.map(el => {
+            const on = (c.spiritRoot.elements||[]).includes(el);
+            return `<button class="btn-xs ${on?'btn-gold':''}" onclick="toggleCharRoot('${el}')">${el}</button>`;
+          }).join('')}
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span>⚔ Chỉ Số Chiến Đấu Dẫn Xuất</span>
+          <button class="btn-xs btn-gold" onclick="openDiceModal({title:'Initiative (Phản xạ)',statKey:'tp'})">🎲 Initiative (${fmtS(d.m.tp)})</button>
+        </div>
+        <div class="grid-3" style="gap:9px;margin-bottom:10px;">
+          <div class="item-box" style="margin:0;text-align:center;"><div class="muted">Né Tránh</div><strong style="font-size:20px;color:var(--gold);">${d.evasion}</strong></div>
+          <div class="item-box" style="margin:0;text-align:center;"><div class="muted">Đỡ đòn giảm</div><strong style="font-size:20px;color:var(--jade);">${d.parryReduce}</strong></div>
+          <div class="item-box" style="margin:0;text-align:center;"><div class="muted">Nhận biết thụ động</div><strong style="font-size:20px;">${d.passivePerc}</strong></div>
+          <div class="item-box" style="margin:0;text-align:center;"><div class="muted">TĐC thực tế</div><strong style="font-size:17px;">${d.speedFinal}m</strong><div class="muted">${d.realm.move}</div></div>
+          <div class="item-box" style="margin:0;text-align:center;"><div class="muted">Nhảy ngang / cao</div><strong>${d.jumpLong}m / ${d.jumpHigh}m</strong></div>
+          <div class="item-box" style="margin:0;text-align:center;"><div class="muted">Mốc Sức Mạnh</div><strong style="font-size:20px;color:var(--sl);">${d.realm.ms}</strong></div>
+        </div>
+        <div class="grid-3" style="gap:8px;">
+          <div><label class="fl">TT Phòng thủ</label>
+            <select onchange="APP.char.combat.defProf=Number(this.value);touchChar();render()">
+              ${PROF_LEVELS.map(p=>`<option value="${p.val}" ${c.combat.defProf===p.val?'selected':''}>${p.label}</option>`).join('')}
+            </select>
+          </div>
+          <div><label class="fl">Trang bị Né Tránh</label><input type="number" value="${c.combat.equipDef||0}" onchange="APP.char.combat.equipDef=Number(this.value)||0;touchChar();render()" /></div>
+          <div><label class="fl">Trang bị Đỡ đòn</label><input type="number" value="${c.combat.equipParry||0}" onchange="APP.char.combat.equipParry=Number(this.value)||0;touchChar();render()" /></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span>🎯 Kỹ Năng & Thành Thạo (+0 / +2 / +4 / +6)</span>
+        <button class="btn-xs btn-jade" onclick="addSkill()">+ Thêm kỹ năng</button>
+      </div>
+      <div class="grid-2">
+        ${(c.skills||[]).map((sk,i) => `
+          <div class="between item-box" style="margin:0;">
+            <div style="flex:1;min-width:120px;">
+              <input value="${esc(sk.name)}" style="padding:4px 7px;margin-bottom:4px;" onchange="APP.char.skills[${i}].name=this.value;touchChar()" />
+              <div class="row">
+                <select style="width:auto;padding:3px 6px;" onchange="APP.char.skills[${i}].stat=this.value;touchChar();render()">
+                  ${STATS.map(s=>`<option value="${s.key}" ${sk.stat===s.key?'selected':''}>${s.abbr}</option>`).join('')}
+                </select>
+                <select style="width:auto;padding:3px 6px;" onchange="APP.char.skills[${i}].prof=Number(this.value);touchChar();render()">
+                  ${PROF_LEVELS.map(p=>`<option value="${p.val}" ${sk.prof===p.val?'selected':''}>${p.label}</option>`).join('')}
+                </select>
+              </div>
+            </div>
+            <div class="row">
+              <button class="btn-sm btn-gold" onclick="openDiceModal({title:'Kỹ năng: ${esc(sk.name)}',statKey:'${sk.stat}',prof:${sk.prof}})">🎲 ${fmtS(d.m[sk.stat]+sk.prof)}</button>
+              <button class="btn-xs btn-danger" onclick="APP.char.skills.splice(${i},1);touchChar();render()">✕</button>
+            </div>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+  </div>`;
+}
+function changeStat(key, delta) {
+  const c = APP.char;
+  const nv = Math.min(30, Math.max(1, (Number(c.stats[key])||10) + delta));
+  if (delta > 0 && c.statGrowthPoints > 0 && nv <= 20) c.statGrowthPoints--;
+  c.stats[key] = nv; touchChar(); render();
+}
+function toggleCharRoot(el) {
+  const arr = APP.char.spiritRoot.elements;
+  const i = arr.indexOf(el);
+  if (i >= 0) { if (arr.length > 1) arr.splice(i,1); }
+  else if (arr.length < 5) arr.push(el);
+  else VFX.toast('Tối đa 5 thuộc tính Linh Căn.', 'danger');
+  touchChar(); render();
+}
+function addSkill() { APP.char.skills.push({id:uid(), name:'Kỹ năng mới', stat:'nt', prof:2}); touchChar(); render(); }
+
+// --- TAB 2: TU LUYỆN & ĐỘT PHÁ ---
+function renderTabCultivation(c, d) {
+  const bt = computeBreakthrough(c, d, APP.ui.btPrep);
+  const dailyTvStr = fmtTv(d.dailyTick);
+  const dailyExactStr = fmtTvExact(d.dailyTick);
+  return `
+  <div class="stack">
+    <div class="card">
+      <div class="card-title">
+        <span>✦ Tiến Trình Tu Vi (Độ chính xác TV_tick: 0,00000001 TV)</span>
+        <span class="badge badge-gold">Tổng TV: ${fmtTv(c.tvTick)}</span>
+      </div>
+      <div class="between" style="margin-bottom:6px;">
+        <strong>${d.realm.name} ${d.nextRealm ? '→ ' + d.nextRealm.name : '(Đỉnh cao hệ thống)'}</strong>
+        <span>${d.nextRealm ? `${fmtTv(d.stageEarnedTick)} / ${d.stageNeedTv.toLocaleString('vi-VN')} TV (${d.stagePct.toFixed(1)}%)` : 'Viên mãn'}</span>
+      </div>
+      <div class="prog-lg"><div class="prog-lg-fill" style="width:${d.stagePct}%;"></div></div>
+      <div class="between muted" style="margin-top:6px;">
+        <span>Lưu chính xác: <code>${fmtTvExact(c.tvTick)} TV</code> (${c.tvTick.toLocaleString('vi-VN')} tick)</span>
+        ${d.stageOverTick>0 ? `<span class="text-jade" style="font-weight:700;">TV vượt ngưỡng: +${fmtTv(d.stageOverTick)} TV (bảo lưu sau đột phá)</span>` : ''}
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card stack">
+        <div class="card-title"><span>🧘 Đả Tọa & Tĩnh Tọa 8 Giờ</span>
+          <span class="badge ${d.dailyCapped?'badge-gold':'badge-jade'}">${dailyTvStr} TV/ngày</span>
+        </div>
+        <div class="grid-2" style="gap:8px;">
+          <div><label class="fl">Tương hợp công pháp</label>
+            <select onchange="APP.char.cultivation.compat=this.value;touchChar();render()">
+              ${COMPAT_LEVELS.map(x=>`<option value="${x.key}" ${c.cultivation.compat===x.key?'selected':''}>${x.label}</option>`).join('')}
+            </select>
+          </div>
+          <div><label class="fl">Linh địa hiện tại</label>
+            <select onchange="APP.char.cultivation.envFactor=Number(this.value);touchChar();render()">
+              ${ENV_LEVELS.map(x=>`<option value="${x.val}" ${Number(c.cultivation.envFactor)===x.val?'selected':''}>${x.label}</option>`).join('')}
+            </select>
+          </div>
+          <div><label class="fl">Hiệu suất công pháp</label><input type="number" step="0.05" value="${c.cultivation.methodEff}" onchange="APP.char.cultivation.methodEff=Math.max(0,Number(this.value)||0);touchChar();render()" /></div>
+          <div><label class="fl">Hệ số trạng thái căn cơ</label><input type="number" step="0.05" value="${c.cultivation.statusFactor}" onchange="APP.char.cultivation.statusFactor=Math.max(0,Number(this.value)||0);touchChar();render()" /></div>
+        </div>
+        <div class="item-box" style="margin:0;">
+          <div>Hệ số tổng: <strong>×${d.cultFactor.toFixed(3)}</strong> (Linh căn ×${d.rootMeta.factor.toFixed(2)} · Công pháp ×${d.compatObj.factor}×${c.cultivation.methodEff} · Linh địa ×${c.cultivation.envFactor})</div>
+          <div class="muted">TV đả tọa chính xác mỗi ngày: <code>${dailyExactStr} TV</code> ${d.dailyCapped?`<strong style="color:var(--gold);">(ĐÃ CHẠM TRẦN 0,03% = ${fmtTvExact(d.dailyCapTick)} TV/ngày)</strong>`:''} · Đã đả tọa hôm nay: <strong>${c.cultivation.todayMedHours||0}/8 giờ</strong></div>
+        </div>
+        <div class="row">
+          <button class="btn-jade" style="flex:1;" onclick="doMeditate8h()">✦ Tĩnh Tọa 8 Giờ (Hồi phục + TV)</button>
+        </div>
+        <div class="row">
+          <input type="number" min="1" max="7" value="${APP.ui.medHours}" style="width:72px;" onchange="APP.ui.medHours=Number(this.value)||1" />
+          <button class="btn-sm" onclick="doMeditatePartial()">Đả tọa lẻ (giờ)</button>
+        </div>
+      </div>
+
+      <div class="card stack">
+        <div class="card-title"><span>🎁 Thưởng TV Trực Tiếp (Không nhân Linh Căn)</span></div>
+        <div>
+          <label class="fl">Chọn nguồn thành tựu / cơ duyên (Bước 4 §4.6.3 B2)</label>
+          <select onchange="APP.ui.rewardTierIdx=Number(this.value);APP.ui.rewardPct=REWARD_TV_TIERS[this.value].def;render()">
+            ${REWARD_TV_TIERS.map((t,i)=>`<option value="${i}" ${APP.ui.rewardTierIdx===i?'selected':''}>${t.label}</option>`).join('')}
+          </select>
+        </div>
+        <div class="row">
+          <div style="flex:1;"><label class="fl">Tỷ lệ % TV chặng</label>
+            <input type="number" step="0.05" value="${APP.ui.rewardPct}" onchange="APP.ui.rewardPct=Number(this.value)||0;render()" />
+          </div>
+          <div style="flex:1;"><label class="fl">TV nhận được</label>
+            <div class="badge badge-gold" style="padding:9px 12px;font-size:14px;">+${((d.stageNeedTv * (APP.ui.rewardPct||0))/100).toFixed(2)} TV</div>
+          </div>
+        </div>
+        <button class="btn-gold" onclick="claimPercentTv()">✦ Nhận Thưởng % TV Chặng</button>
+        <div class="divider"></div>
+        <div class="row">
+          <input type="number" step="0.01" value="${APP.ui.customTv}" style="flex:1;" onchange="APP.ui.customTv=Number(this.value)||0" placeholder="Nhập TV từ đan dược / cơ duyên" />
+          <button class="btn-sm" onclick="claimCustomTv()">+ Cộng TV Tự Do</button>
+        </div>
+      </div>
+    </div>
+
+    ${bt ? `
+    <div class="card">
+      <div class="card-title">
+        <span>⚡ Song Ấn Củng Cố & Xung Kích Đột Phá (${bt.tier} Bình Cảnh · DC ${bt.dc})</span>
+        <span class="badge ${bt.ready?'badge-jade':'badge-danger'}">${bt.ready?'Đủ điều kiện xung kích':'Chưa đủ điều kiện'}</span>
+      </div>
+      <div class="grid-2" style="margin-bottom:12px;">
+        <div class="item-box" style="margin:0;">
+          <label class="pill-check ${c.seals.meditateDone?'checked':''}">
+            <input type="checkbox" ${c.seals.meditateDone?'checked':''} onchange="APP.char.seals.meditateDone=this.checked;touchChar();render()" />
+            Dấu Ấn Tĩnh Tu Bồi Cơ (0/1)
+          </label>
+          ${d.realm.focus ? `<div class="muted" style="margin-top:5px;">Trọng tâm mốc này: <strong>${d.realm.focus}</strong></div>`:''}
+          <input style="margin-top:6px;" placeholder="Ghi kết quả tĩnh tu..." value="${esc(c.seals.meditateNote||'')}" onchange="APP.char.seals.meditateNote=this.value;touchChar()" />
+        </div>
+        <div class="item-box" style="margin:0;">
+          <label class="pill-check ${c.seals.questDone?'checked':''}">
+            <input type="checkbox" ${c.seals.questDone?'checked':''} onchange="APP.char.seals.questDone=this.checked;touchChar();render()" />
+            Dấu Ấn Nhiệm Vụ Luyện Tâm (0/1)
+          </label>
+          ${d.realm.cond ? `<div class="muted" style="margin-top:5px;">Điều kiện riêng: <strong style="color:${bt.masteryOk?'var(--jade)':'var(--danger)'};">${d.realm.cond}</strong></div>`:''}
+          <input style="margin-top:6px;" placeholder="Mã nhiệm vụ & mục tiêu..." value="${esc(c.seals.questNote||'')}" onchange="APP.char.seals.questNote=this.value;touchChar()" />
+        </div>
+      </div>
+
+      <div class="grid-4" style="margin-bottom:12px;">
+        <div class="item-box" style="margin:0;"><div class="muted">Chỉ số (${bt.statKeys.map(k=>STATS.find(s=>s.key===k).abbr).join('+')})</div><strong>${fmtS(bt.statMod)}</strong></div>
+        <div class="item-box" style="margin:0;"><div class="muted">TV vượt (${(bt.overRatio*100).toFixed(1)}%)</div><strong>${fmtS(bt.tvMod)}</strong></div>
+        <div class="item-box" style="margin:0;"><div class="muted">Căn Cơ (${bt.found.name})</div><strong>${fmtS(bt.found.mod)}</strong></div>
+        <div class="item-box" style="margin:0;"><div class="muted">Lĩnh Ngộ (${d.mainMastery.name})</div><strong>${fmtS(bt.masteryMod)}</strong></div>
+      </div>
+
+      <div class="between">
+        <div class="row">
+          ${!bt.isMajor ? `<label class="muted">Chỉ số chủ tu:</label>
+            <select style="width:auto;" onchange="APP.char.cultivation.breakthroughStat=this.value;touchChar();render()">
+              ${STATS.map(s=>`<option value="${s.key}" ${c.cultivation.breakthroughStat===s.key?'selected':''}>${s.name}</option>`).join('')}
+            </select>` : ''}
+          <label class="muted">Bổ chính Chuẩn bị (0..+${bt.maxPrep}):</label>
+          <select style="width:auto;" onchange="APP.ui.btPrep=Number(this.value);render()">
+            ${Array.from({length:bt.maxPrep+1},(_,i)=>`<option value="${i}" ${APP.ui.btPrep===i?'selected':''}>+${i}</option>`).join('')}
+          </select>
+          <span class="badge badge-gold">Tổng Bổ Chính: ${fmtS(bt.totalMod)} vs DC ${bt.dc}</span>
+        </div>
+        <button class="btn-gold" onclick="triggerBreakthrough()">⚡ Xung Kích Đột Phá!</button>
+      </div>
+    </div>` : ''}
+  </div>`;
+}
+function claimPercentTv() {
+  const d = computeDerived(APP.char);
+  const addTv = (d.stageNeedTv * (Number(APP.ui.rewardPct)||0)) / 100;
+  if (addTv <= 0) return;
+  APP.char.tvTick += tvToTick(addTv);
+  addLog('Phần thưởng TV', `Nhận ${APP.ui.rewardPct}% TV chặng = +${addTv.toFixed(2)} TV (không nhân Linh Căn).`);
+  touchChar(); VFX.sound('bell'); VFX.float(`+${addTv.toFixed(2)} TV`, 'var(--gold)');
+  VFX.toast(`Đã cộng +${addTv.toFixed(2)} TV thành tựu!`, 'jade'); render();
+}
+function claimCustomTv() {
+  const v = Number(APP.ui.customTv)||0; if (!v) return;
+  APP.char.tvTick = Math.max(0, APP.char.tvTick + tvToTick(v));
+  addLog('Tu Vi', `Điều chỉnh TV trực tiếp: ${fmtS(v)} TV.`);
+  touchChar(); VFX.sound('bell'); VFX.float(`${fmtS(v)} TV`, 'var(--gold)'); render();
+}
+
+// --- TAB 3: CHIẾN ĐẤU, ÁP CHẾ & MÁY TÍNH SÁT THƯƠNG 8 BƯỚC ---
+function renderTabCombat(c, d) {
+  const sup = computeSuppression(c.realmIdx, APP.ui.targetRealmIdx, APP.ui.hasCounter, APP.ui.counterBonus);
+  const sim = simulateDamage8Steps(c, d, APP.ui.dmg);
+  const aeList = [
+    {k:'main',lbl:'Hành động chính'},{k:'quick',lbl:'Thao tác nhanh'},
+    {k:'move',lbl:`Di chuyển (${d.speedFinal}m)`},{k:'reaction',lbl:'Phản ứng (1/vòng)'},{k:'interact',lbl:'Tương tác đơn giản'}
+  ];
+
+  return `
+  <div class="stack">
+    <div class="card">
+      <div class="card-title">
+        <span>⏱ Quyền Hành Động — Vòng ${c.ae.round || 1}</span>
+        <button class="btn-sm btn-jade" onclick="nextCombatRound()">↻ Sang Vòng Mới (Reset & Giảm lượt)</button>
+      </div>
+      <div class="row">
+        ${aeList.map(a => `
+          <div class="ae-chip ${c.ae[a.k]?'avail':'used'}" onclick="APP.char.ae.${a.k}=!APP.char.ae.${a.k};touchChar();render()">
+            <strong>${a.lbl}</strong><span>${c.ae[a.k]?'Sẵn sàng':'Đã dùng'}</span>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span>👑 Áp Chế Cảnh Giới & Cổng Kiểm Định (Bước 2 §7 & Bước 3 §3.6)</span>
+        <span class="badge ${sup.unlocked?'badge-jade':'badge-danger'}">${sup.unlocked?'MỞ KIỂM ĐỊNH':'KHÓA ĐÒN THƯỜNG'}</span>
+      </div>
+      <div class="grid-3" style="margin-bottom:10px;">
+        <div><label class="fl">Cảnh giới mục tiêu / đối thủ</label>
+          <select onchange="APP.ui.targetRealmIdx=Number(this.value);render()">
+            ${REALMS.map(r=>`<option value="${r.idx}" ${APP.ui.targetRealmIdx===r.idx?'selected':''}>${r.name} (MS ${r.ms})</option>`).join('')}
+          </select>
+        </div>
+        <div><label class="fl">Nguồn khắc chế hợp lệ</label>
+          <label class="pill-check ${APP.ui.hasCounter?'checked':''}" style="width:100%;">
+            <input type="checkbox" ${APP.ui.hasCounter?'checked':''} onchange="APP.ui.hasCounter=this.checked;render()" /> Có khắc chế hợp lệ
+          </label>
+        </div>
+        <div><label class="fl">Bổ Chính Khắc Chế</label>
+          <input type="number" min="0" value="${APP.ui.counterBonus}" ${APP.ui.hasCounter?'':'disabled'} onchange="APP.ui.counterBonus=Number(this.value)||0;render()" />
+        </div>
+      </div>
+      <div class="between item-box" style="margin:0;">
+        <div>
+          <strong>ΔMS = ${sup.delta} (${sup.tier})</strong> · Áp chế gốc: <strong>+${sup.raw}</strong> → Áp chế hiệu dụng: <strong style="color:var(--gold);">+${sup.eff}</strong>
+          <div class="muted">${sup.gateMsg} ${sup.higher==='target'?`· Né Tránh/Kháng cự của đối thủ +${sup.eff}`:sup.higher==='self'?`· Công kích/Né Tránh/Kháng cự của bạn +${sup.eff}`:''}</div>
+        </div>
+        <button class="btn-sm btn-gold" ${sup.unlocked?'':'disabled'} onclick="openDiceModal({title:'Kiểm định Công kích',statKey:'tp',extra:${sup.higher==='self'?sup.eff:0}})">⚔ Gieo Công Kích</button>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-title"><span>🛡 Máy Tính Sát Thương 8 Bước (Bước 3 §4.5)</span></div>
+        <div class="grid-2" style="gap:8px;margin-bottom:10px;">
+          <div><label class="fl">Sát thương đầu vào</label><input type="number" min="0" value="${APP.ui.dmg.rawDmg}" oninput="APP.ui.dmg.rawDmg=Number(this.value)||0;render()" /></div>
+          <div><label class="fl">Loại sát thương</label>
+            <select onchange="APP.ui.dmg.dmgType=this.value;render()">
+              ${DAMAGE_TYPES.map(t=>`<option ${APP.ui.dmg.dmgType===t?'selected':''}>${t}</option>`).join('')}
+            </select>
+          </div>
+          <div><label class="fl">Kháng tính mục tiêu</label>
+            <select onchange="APP.ui.dmg.resMode=this.value;render()">
+              <option value="normal" ${APP.ui.dmg.resMode==='normal'?'selected':''}>Bình thường (×1)</option>
+              <option value="resist" ${APP.ui.dmg.resMode==='resist'?'selected':''}>Kháng tính (×0,5)</option>
+              <option value="weak" ${APP.ui.dmg.resMode==='weak'?'selected':''}>Nhược điểm (×1,5)</option>
+              <option value="immune" ${APP.ui.dmg.resMode==='immune'?'selected':''}>Miễn nhiễm (×0)</option>
+            </select>
+          </div>
+          <div><label class="fl">Xuyên Kháng (%) / Xuyên Hộ Thể (%)</label>
+            <div class="row" style="gap:5px;">
+              <input type="number" min="0" max="50" value="${APP.ui.dmg.pierceResPct}" title="Xuyên Kháng %" onchange="APP.ui.dmg.pierceResPct=Number(this.value)||0;render()" style="flex:1;" />
+              <input type="number" min="0" max="50" value="${APP.ui.dmg.pierceShieldPct}" title="Xuyên Hộ Thể %" onchange="APP.ui.dmg.pierceShieldPct=Number(this.value)||0;render()" style="flex:1;" />
+            </div>
+          </div>
+        </div>
+        <div class="row" style="margin-bottom:10px;">
+          <label class="pill-check ${APP.ui.dmg.useParry?'checked':''}"><input type="checkbox" ${APP.ui.dmg.useParry?'checked':''} onchange="APP.ui.dmg.useParry=this.checked;render()" /> Đỡ đòn (−${d.parryReduce})</label>
+          <label class="pill-check ${APP.ui.dmg.isCrit?'checked':''}"><input type="checkbox" ${APP.ui.dmg.isCrit?'checked':''} onchange="APP.ui.dmg.isCrit=this.checked;render()" /> Chí mạng (Nat 20)</label>
+          <label class="pill-check ${APP.ui.dmg.isFinisher?'checked':''}"><input type="checkbox" ${APP.ui.dmg.isFinisher?'checked':''} onchange="APP.ui.dmg.isFinisher=this.checked;render()" /> Kết Liễu</label>
+        </div>
+
+        <div class="dmg-step"><span>1–2. Đầu vào (${APP.ui.dmg.dmgType})</span><strong>${sim.raw}</strong></div>
+        <div class="dmg-step"><span>3. ${sim.rDesc}</span><strong>${sim.afterRes}</strong></div>
+        <div class="dmg-step"><span>4. Sau Đỡ đòn (−${sim.parryVal})</span><strong>${sim.afterParry}</strong></div>
+        <div class="dmg-step"><span>5. Hộ Thể hấp thu (${(sim.effRate*100).toFixed(0)}%, quỹ ${sim.sBefore})</span><strong>−${sim.absorbed} (còn ${sim.sAfter})</strong></div>
+        <div class="dmg-step"><span>6. Xuyên qua hướng vào HP</span><strong>${sim.pierceHp}</strong></div>
+        <div class="dmg-step ${sim.doubled?'crit':''}"><span>7. ${sim.isShatter&&sim.isCrit?'Phá Toái + Chí mạng (chỉ ×2 một lần)':sim.isShatter?'PHÁ TOÁI Hộ Thể (×2)':sim.isCrit?'Chí mạng (×2)':'Không nhân đôi'}</span><strong>${sim.finalDmg} HP</strong></div>
+        <div class="dmg-step ${sim.directDeath||sim.entersCrit||sim.inj?'danger':''}">
+          <span>8. HP còn: ${sim.hpAfter}/${d.hpMax} (${(sim.pct*100).toFixed(1)}%)</span>
+          <strong>${sim.directDeath?'TỬ VONG TRỰC TIẾP':sim.entersCrit?'NGUY CẤP (HP=0)':(sim.inj||'Không thương thế')}</strong>
+        </div>
+        ${sim.injNote?`<div class="muted" style="color:var(--danger);margin:4px 0 8px;">⚠ ${sim.injNote}</div>`:''}
+
+        <div class="row">
+          <button class="btn-danger" style="flex:1;" onclick="applyDamageFromCalc()">⚡ Áp Dụng Sát Thương Vào Nhân Vật</button>
+          ${sim.entersCrit || c.resources.hp===0 ? `<button class="btn-gold btn-sm" onclick="openDiceModal({title:'Kiểm định Sinh Tồn (DC 10)',statKey:'cc',dc:10})">❤️ Sinh Tồn</button>`:''}
+          ${sim.inj ? `<button class="btn-sm" onclick="quickAttachInjury('${esc(sim.critWarn?'Nhẹ (từ Chí mạng)':sim.inj)}')">+ Gắn Thương Thế</button>`:''}
+        </div>
+      </div>
+
+      <div class="stack">
+        <div class="card">
+          <div class="card-title"><span>🔰 Quỹ Phòng Hộ Hộ Thể (${d.shield.totalCur}/${d.shield.totalMax})</span>
+            <div class="row">
+              <button class="btn-xs btn-jade" onclick="promptHealShield()">+ Hồi chung</button>
+              <button class="btn-xs" onclick="addShieldSource()">+ Nguồn</button>
+            </div>
+          </div>
+          ${(c.shields||[]).length===0 ? '<div class="muted">Chưa có nguồn Hộ Thể. Bấm + Nguồn để thêm hộ thuẫn/pháp bảo.</div>' :
+            c.shields.map((s,i) => `
+              <div class="item-box">
+                <div class="between" style="margin-bottom:5px;">
+                  <label class="row" style="gap:6px;font-weight:700;">
+                    <input type="checkbox" style="width:auto;" ${s.active?'checked':''} onchange="APP.char.shields[${i}].active=this.checked;touchChar();render()" />
+                    <input value="${esc(s.name)}" style="padding:3px 6px;width:155px;" onchange="APP.char.shields[${i}].name=this.value;touchChar()" />
+                  </label>
+                  <button class="btn-xs btn-danger" onclick="APP.char.shields.splice(${i},1);touchChar();render()">✕</button>
+                </div>
+                <div class="grid-4" style="gap:6px;">
+                  <div><label class="fl">Hiện tại</label><input type="number" value="${s.cur}" onchange="APP.char.shields[${i}].cur=Math.max(0,Number(this.value)||0);touchChar();render()" /></div>
+                  <div><label class="fl">Tối đa</label><input type="number" value="${s.max}" onchange="APP.char.shields[${i}].max=Math.max(0,Number(this.value)||0);touchChar();render()" /></div>
+                  <div><label class="fl">Nhóm</label>
+                    <select onchange="APP.char.shields[${i}].mode=this.value;touchChar();render()">
+                      <option value="stack" ${s.mode==='stack'?'selected':''}>Cộng dồn</option>
+                      <option value="replace" ${s.mode==='replace'?'selected':''}>Thay thế</option>
+                    </select>
+                  </div>
+                  <div><label class="fl">Lượt (0=∞)</label><input type="number" min="0" value="${s.duration||0}" onchange="APP.char.shields[${i}].duration=Number(this.value)||0;touchChar()" /></div>
+                </div>
+              </div>
+            `).join('')}
+        </div>
+
+        <div class="card">
+          <div class="card-title"><span>🩸 Trạng Thái Chuẩn & Thương Thế</span></div>
+          <div class="row" style="margin-bottom:10px;">
+            ${STANDARD_CONDITIONS.map(sc => {
+              const on = (c.conditions||[]).some(x => x.stdId===sc.id && x.active);
+              return `<button class="btn-xs ${on?'btn-danger':''}" title="${sc.effect}" onclick="toggleStdCondition('${sc.id}')">${on?'✕ ':''}${sc.name}</button>`;
+            }).join('')}
+          </div>
+          <div class="divider"></div>
+          <div class="grid-3" style="gap:7px;">
+            <div><label class="fl">Thương thế nặng nhất</label>
+              <select onchange="APP.char.injury.tier=this.value;touchChar();render()">
+                <option value="">Không có</option>
+                ${['Nhẹ','Trung bình','Nặng','Nghiêm trọng'].map(t=>`<option ${c.injury?.tier===t?'selected':''}>${t}</option>`).join('')}
+              </select>
+            </div>
+            <div><label class="fl">Vùng tổn thương</label><input value="${esc(c.injury?.area||'')}" placeholder="Tay, Kinh mạch..." onchange="APP.char.injury.area=this.value;touchChar()" /></div>
+            <div><label class="fl">Ngày hồi phục</label><input type="number" min="0" value="${c.injury?.days||0}" onchange="APP.char.injury.days=Number(this.value)||0;touchChar()" /></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>`;
+}
+function nextCombatRound() {
+  const c = APP.char;
+  c.ae = { main:true, quick:true, move:true, reaction:true, interact:true, round:(c.ae.round||1)+1 };
+  (c.shields||[]).forEach(s => {
+    if (s.active && Number(s.duration) > 0) {
+      s.duration--;
+      if (s.duration <= 0) { s.active = false; VFX.toast(`Hết hạn Hộ Thể: ${s.name}`); }
+    }
+  });
+  touchChar(); VFX.sound('bell'); VFX.toast(`Bước sang Vòng ${c.ae.round}!`, 'jade'); render();
+}
+function addShieldSource() {
+  APP.char.shields.push({ id:uid(), name:'Hộ Thuẫn Mới', mode:'stack', group:'nhom_1', max:15, cur:15, duration:3, order:Date.now(), active:true });
+  touchChar(); render();
+}
+function promptHealShield() {
+  const v = Number(prompt('Nhập lượng Hộ Thể hồi phục chung (phân bổ ưu tiên nguồn thiếu nhiều nhất):', '10'));
+  if (!v || v <= 0) return;
+  const h = healShieldsGeneral(APP.char.shields, v);
+  addLog('Hộ Thể', `Hồi phục chung +${h} Hộ Thể.`);
+  touchChar(); VFX.sound('heal'); VFX.float(`+${h} Hộ Thể`, 'var(--shield)'); render();
+}
+function toggleStdCondition(id) {
+  const arr = APP.char.conditions;
+  const idx = arr.findIndex(x => x.stdId === id);
+  if (idx >= 0) arr[idx].active = !arr[idx].active;
+  else { const sc = STANDARD_CONDITIONS.find(s=>s.id===id); arr.push({ id:uid(), stdId:id, name:sc.name, active:true }); }
+  touchChar(); render();
+}
+function quickAttachInjury(tier) {
+  const clean = tier.startsWith('Nhẹ') ? 'Nhẹ' : tier;
+  APP.char.injury.tier = clean;
+  APP.char.injury.days = clean==='Nghiêm trọng'?180:clean==='Nặng'?60:clean==='Trung bình'?10:2;
+  touchChar(); VFX.toast(`Đã gắn Thương thế cấp ${clean}!`, 'danger'); render();
+}
+
+// --- TAB 4: CÔNG PHÁP, KỸ THUẬT & 7 NGHỀ NGHIỆP ---
+function renderTabArts(c, d) {
+  return `
+  <div class="stack">
+    <div class="card">
+      <div class="card-title"><span>📖 Công Pháp Chủ Tu & Phụ Tu (ĐLH: 10 / 30 / 60 / 100)</span>
+        <button class="btn-xs btn-jade" onclick="addMethod()">+ Thêm công pháp</button>
+      </div>
+      ${(c.methods||[]).map((m,i) => {
+        const ms = getMastery(m.dlh);
+        return `<div class="item-box">
+          <div class="between" style="margin-bottom:6px;">
+            <div class="row">
+              <button class="btn-xs ${m.isMain?'btn-gold':''}" onclick="setMainMethod(${i})">${m.isMain?'★ Chủ tu':'Phụ tu'}</button>
+              <input value="${esc(m.name)}" style="width:210px;padding:4px 7px;font-weight:700;" onchange="APP.char.methods[${i}].name=this.value;touchChar();render()" />
+              <span class="badge badge-jade">${ms.name} (${m.dlh} ĐLH)</span>
+            </div>
+            <div class="row">
+              <button class="btn-xs btn-gold" onclick="practiceMethod(${i})">🎲 Lĩnh hội${ms.dc?` (DC ${ms.dc})`:''}</button>
+              <button class="btn-xs" onclick="APP.char.methods[${i}].dlh=(Number(APP.char.methods[${i}].dlh)||0)+1;touchChar();render()">+1 ĐLH</button>
+              <button class="btn-xs btn-danger" onclick="APP.char.methods.splice(${i},1);touchChar();render()">✕</button>
+            </div>
+          </div>
+          <div class="grid-3" style="gap:6px;">
+            <select onchange="APP.char.methods[${i}].completeness=this.value;touchChar()">
+              ${['Hoàn chỉnh','Khuyết thiên','Tàn thiên'].map(x=>`<option ${m.completeness===x?'selected':''}>${x}</option>`).join('')}
+            </select>
+            <select onchange="APP.char.methods[${i}].compat=this.value;touchChar()">
+              ${['Tương thích','Trung tính','Xung khắc'].map(x=>`<option ${m.compat===x?'selected':''}>${x}</option>`).join('')}
+            </select>
+            <input value="${esc(m.modules||'')}" placeholder="Mô-đun: Tâm pháp, Pháp môn..." onchange="APP.char.methods[${i}].modules=this.value;touchChar()" />
+          </div>
+        </div>`;
+      }).join('')}
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        <span>⚔ Kỹ Thuật, Thần Thông & Bí Thuật</span>
+        <div class="row">
+          <span class="badge ${d.clFree<0?'badge-danger badge-pulse':'badge-gold'}">CL Đang dùng: ${d.clUsed} / ${d.clMax} (Trống ${d.clFree})</span>
+          <button class="btn-xs btn-jade" onclick="addTech()">+ Thêm kỹ thuật</button>
+        </div>
+      </div>
+      ${(c.techniques||[]).map((t,i) => {
+        const ms = getMastery(t.dlh);
+        const ct = COST_TIERS.find(x=>x.key===t.costTier) || COST_TIERS[2];
+        const maxPool = t.costRes==='tl'?d.tlMax:(t.costRes==='sl'?d.slMax:d.mpMax);
+        const costVal = ct.pct > 0 ? Math.ceil(maxPool * ct.pct) : 0;
+        return `<div class="item-box">
+          <div class="between" style="margin-bottom:6px;">
+            <div class="row">
+              <input value="${esc(t.name)}" style="width:190px;padding:4px 7px;font-weight:700;" onchange="APP.char.techniques[${i}].name=this.value;touchChar()" />
+              <span class="badge badge-gold">Load ${t.load}</span>
+              <span class="badge">${ms.name} (${t.dlh||0} ĐLH)</span>
+              <span class="badge">${costVal} ${(t.costRes||'mp').toUpperCase()}</span>
+            </div>
+            <div class="row">
+              <button class="btn-xs ${t.activeLoad?'btn-jade':''}" onclick="toggleTechLoad(${i})">${t.activeLoad?'● Đang chiếm CL':'○ Chiếm CL'}</button>
+              <button class="btn-xs btn-gold" onclick="castTech(${i})">⚡ Thi triển</button>
+              <button class="btn-xs btn-danger" onclick="APP.char.techniques.splice(${i},1);touchChar();render()">✕</button>
+            </div>
+          </div>
+          <div class="grid-4" style="gap:6px;margin-bottom:6px;">
+            <select onchange="APP.char.techniques[${i}].group=this.value;touchChar()">${TECH_GROUPS.map(g=>`<option ${t.group===g?'selected':''}>${g}</option>`).join('')}</select>
+            <select onchange="APP.char.techniques[${i}].mode=this.value;touchChar()">${TECH_MODES.map(m=>`<option ${t.mode===m?'selected':''}>${m}</option>`).join('')}</select>
+            <div class="row" style="gap:4px;">
+              <select style="flex:1;" onchange="APP.char.techniques[${i}].costRes=this.value;touchChar();render()">
+                <option value="mp" ${t.costRes==='mp'?'selected':''}>MP</option>
+                <option value="tl" ${t.costRes==='tl'?'selected':''}>TL</option>
+                <option value="sl" ${t.costRes==='sl'?'selected':''}>SL</option>
+              </select>
+              <select style="flex:1;" onchange="APP.char.techniques[${i}].costTier=this.value;touchChar();render()">
+                ${COST_TIERS.map(x=>`<option value="${x.key}" ${t.costTier===x.key?'selected':''}>${x.label}</option>`).join('')}
+              </select>
+            </div>
+            <div class="row" style="gap:4px;">
+              <input type="number" min="1" max="5" value="${t.load}" title="Load (1–5)" style="width:55px;" onchange="APP.char.techniques[${i}].load=Math.max(1,Number(this.value)||1);touchChar();render()" />
+              <input type="number" min="0" value="${t.dlh||0}" title="ĐLH" style="flex:1;" onchange="APP.char.techniques[${i}].dlh=Number(this.value)||0;touchChar();render()" />
+            </div>
+          </div>
+          <input value="${esc(t.effect||'')}" placeholder="Hiệu quả, tầm tác động, sát thương..." onchange="APP.char.techniques[${i}].effect=this.value;touchChar()" />
+        </div>`;
+      }).join('')}
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span>⚗ 7 Nghề Nghiệp & Máy Tính EXP Chế Tác (Bước 4 §4.5)</span>
+        <div class="row">
+          <select id="addProfSel" style="width:auto;padding:4px 8px;">${PROF_LIST.map(p=>`<option value="${p.key}">${p.name}</option>`).join('')}</select>
+          <button class="btn-xs btn-jade" onclick="addProf()">+ Mở khóa nghề</button>
+        </div>
+      </div>
+      ${(c.professions||[]).length===0 ? '<div class="muted">Chưa mở khóa nghề nào. Bonus tài nguyên từ nhiều nghề sẽ tự cộng phần trăm trước khi nhân vào HP/MP/TL/SL.</div>' :
+      c.professions.map((p,i) => {
+        const meta = PROF_LIST.find(x=>x.key===p.key) || PROF_LIST[0];
+        const bon = (getProfBonus(p.tier, p.grade)*100).toFixed(0);
+        const thresh = getProfThresh(p.tier, p.grade);
+        const thCap = thresh ? Math.floor(thresh * 0.30) : 0;
+        const prMin = thresh ? Math.ceil(thresh * 0.70) : 0;
+        const lowCap = thresh ? Math.floor(thresh * 0.20) : 0;
+        const effTh = thresh ? Math.min(p.expTheory||0, thCap) : (p.expTheory||0);
+        const totalEff = effTh + (p.expPractice||0);
+        const canRankUp = thresh && totalEff >= thresh && (p.expPractice||0) >= prMin;
+        return `<div class="item-box">
+          <div class="between" style="margin-bottom:8px;">
+            <div>
+              <strong style="font-size:15px;color:var(--gold);">${meta.name}</strong>
+              <span class="badge badge-jade">+${bon}% ${meta.res.map(r=>r.toUpperCase()).join(' & ')} · Hệ số EXP ×${getProfMult(p.tier)}</span>
+            </div>
+            <div class="row">
+              <select style="width:auto;padding:3px 6px;" onchange="APP.char.professions[${i}].tier=Number(this.value);touchChar();render()">
+                ${[1,2,3,4,5].map(t=>`<option value="${t}" ${p.tier===t?'selected':''}>${TIER_NAMES[t]}</option>`).join('')}
+              </select>
+              <select style="width:auto;padding:3px 6px;" onchange="APP.char.professions[${i}].grade=Number(this.value);touchChar();render()">
+                ${GRADE_NAMES.map((g,gi)=>`<option value="${gi}" ${p.grade===gi?'selected':''}>${g}</option>`).join('')}
+              </select>
+              ${canRankUp ? `<button class="btn-xs btn-gold" onclick="rankUpProf(${i})">⬆ Thăng bậc!</button>` : ''}
+              <button class="btn-xs btn-danger" onclick="APP.char.professions.splice(${i},1);touchChar();render()">✕</button>
+            </div>
+          </div>
+          ${thresh ? `
+            <div class="muted" style="margin-bottom:4px;">
+              Tiến trình: <strong>${totalEff.toLocaleString('vi-VN')} / ${thresh.toLocaleString('vi-VN')} EXP</strong> ·
+              Lý thuyết (trần 30%): <strong>${effTh}/${thCap}</strong> ·
+              Thực hành (tối thiểu 70%): <strong>${p.expPractice||0}/${prMin}</strong> ·
+              SP thấp hơn 1 Giai (trần 20%): <strong>${p.expLowTier||0}/${lowCap}</strong>
+            </div>
+            <div class="prog-lg" style="height:8px;margin-bottom:8px;"><div class="prog-lg-fill" style="width:${Math.min(100,(totalEff/thresh)*100)}%;"></div></div>
+          ` : '<div class="badge badge-gold">Đã đạt Ngũ giai Cực phẩm (Tối đa)</div>'}
+          <div class="row" style="gap:6px;">
+            <select id="crDiff_${i}" style="width:auto;padding:4px 7px;">
+              <option value="same">Sản phẩm cùng Giai (×1)</option>
+              <option value="up1">Cao hơn 1 Giai (×1,5)</option>
+              <option value="down1">Thấp hơn 1 Giai (4/4/6/8 · trần 20%)</option>
+              <option value="down2">Thấp hơn ≥2 Giai (0 EXP)</option>
+            </select>
+            <select id="crQual_${i}" style="width:auto;padding:4px 7px;">
+              <option value="fail">Thất bại</option>
+              <option value="low" selected>Hạ phẩm</option>
+              <option value="mid">Trung phẩm</option>
+              <option value="high">Thượng phẩm</option>
+              <option value="peak">Cực phẩm</option>
+            </select>
+            <button class="btn-xs btn-jade" onclick="addCraftExp(${i})">+ Ghi EXP Chế Tác</button>
+            <button class="btn-xs" onclick="addTheoryExp(${i})">+ EXP Lý Thuyết</button>
+          </div>
+        </div>`;
+      }).join('')}
+    </div>
+  </div>`;
+}
+function addMethod() { APP.char.methods.push({id:uid(),catId:'',name:'Công pháp mới',tier:1,grade:0,isMain:false,completeness:'Hoàn chỉnh',compat:'Trung tính',dlh:0,modules:''}); touchChar(); render(); }
+function setMainMethod(idx) { APP.char.methods.forEach((m,i)=>m.isMain=(i===idx)); touchChar(); render(); }
+function practiceMethod(idx) {
+  const m = APP.char.methods[idx], ms = getMastery(m.dlh);
+  openDiceModal({
+    title: `Lĩnh hội: ${m.name}`, statKey: 'nt', dc: ms.dc || 19,
+    onResolve: (r) => {
+      let gain = 0;
+      if (r.nat20) gain = 4; // cơ bản 1 + Nat20 (+3 thay thế +2)
+      else if (r.total >= (ms.dc||19) + 5) gain = 3; // cơ bản 1 + xuất sắc +2
+      else if (r.total >= (ms.dc||19)) gain = 1;
+      if (gain > 0) {
+        m.dlh = (Number(m.dlh)||0) + gain;
+        addLog('Lĩnh hội', `${m.name}: +${gain} ĐLH (tổng ${m.dlh}).`);
+        touchChar(); VFX.float(`+${gain} ĐLH`, 'var(--gold)'); render();
+      }
+    }
+  });
+}
+function addTech() { APP.char.techniques.push({id:uid(),catId:'',name:'Kỹ thuật mới',tier:1,grade:0,group:'Công kích',mode:'Chủ động tức thời',stat:'kh',load:1,activeLoad:false,costRes:'mp',costTier:'std',effect:'',dlh:10}); touchChar(); render(); }
+function toggleTechLoad(i) {
+  const t = APP.char.techniques[i], d = computeDerived(APP.char);
+  if (!t.activeLoad && (Number(t.load)||0) > d.clFree) {
+    VFX.toast(`Không đủ CL trống! Cần ${t.load}, còn trống ${d.clFree}. Hãy tắt bớt kỹ thuật đang duy trì.`, 'danger');
+    VFX.shake(); return;
+  }
+  t.activeLoad = !t.activeLoad; touchChar(); VFX.sound('bell'); render();
+}
+function castTech(i) {
+  const c = APP.char, t = c.techniques[i], d = computeDerived(c);
+  if (!t.activeLoad && (Number(t.load)||0) > d.clFree) {
+    VFX.toast(`Vượt hạn mức CL (cần ${t.load}, trống ${d.clFree})!`, 'danger'); VFX.shake(); return;
+  }
+  const ct = COST_TIERS.find(x=>x.key===t.costTier) || COST_TIERS[2];
+  const resK = t.costRes || 'mp';
+  const maxV = resK==='tl'?d.tlMax:(resK==='sl'?d.slMax:d.mpMax);
+  const cost = ct.pct > 0 ? Math.ceil(maxV * ct.pct) : 0;
+  if (c.resources[resK] < cost) {
+    VFX.toast(`Không đủ ${resK.toUpperCase()} (cần ${cost}, hiện có ${c.resources[resK]})!`, 'danger'); VFX.shake(); return;
+  }
+  c.resources[resK] -= cost;
+  addLog('Thi triển', `Thi triển ${t.name} (Load ${t.load}, tốn ${cost} ${resK.toUpperCase()}).`);
+  touchChar(); VFX.sound('bell');
+  if (cost > 0) VFX.float(`-${cost} ${resK.toUpperCase()} · ${t.name}`, `var(--${resK})`);
+  render();
+}
+function addProf() {
+  const k = document.getElementById('addProfSel')?.value;
+  if (APP.char.professions.some(p=>p.key===k)) { VFX.toast('Nhân vật đã mở nghề này rồi.'); return; }
+  APP.char.professions.push({id:uid(), key:k, tier:1, grade:0, expTheory:0, expPractice:0, expLowTier:0, recipes:''});
+  touchChar(); VFX.sound('heal'); render();
+}
+function addCraftExp(i) {
+  const p = APP.char.professions[i];
+  const diff = document.getElementById('crDiff_'+i).value;
+  const qual = document.getElementById('crQual_'+i).value;
+  let gain = calcCraftExp(p.tier, diff, qual);
+  const thresh = getProfThresh(p.tier, p.grade);
+  if (diff === 'down1' && thresh) {
+    const lowCap = Math.floor(thresh * 0.20);
+    const rem = Math.max(0, lowCap - (p.expLowTier || 0));
+    if (gain > rem) { gain = rem; VFX.toast('Đã chạm trần 20% EXP từ sản phẩm thấp hơn 1 Giai!', 'danger'); }
+    p.expLowTier = (p.expLowTier || 0) + gain;
+  }
+  p.expPractice = (p.expPractice || 0) + gain;
+  addLog('Nghề nghiệp', `Chế tác (${PROF_LIST.find(x=>x.key===p.key)?.name}): +${gain} EXP thực hành.`);
+  touchChar(); VFX.sound('bell'); VFX.float(`+${gain} EXP`, 'var(--jade)'); render();
+}
+function addTheoryExp(i) {
+  const p = APP.char.professions[i];
+  const base = Number(prompt('Nhập EXP lý thuyết nền (sẽ tự nhân hệ số Giai ×'+getProfMult(p.tier)+'):', '50'));
+  if (!base || base <= 0) return;
+  const gain = base * getProfMult(p.tier);
+  p.expTheory = (p.expTheory || 0) + gain;
+  addLog('Nghề nghiệp', `Nghiên cứu (${PROF_LIST.find(x=>x.key===p.key)?.name}): +${gain} EXP lý thuyết.`);
+  touchChar(); VFX.float(`+${gain} EXP LT`, 'var(--gold)'); render();
+}
+function rankUpProf(i) {
+  const p = APP.char.professions[i];
+  const thresh = getProfThresh(p.tier, p.grade); if (!thresh) return;
+  const effTh = Math.min(p.expTheory||0, Math.floor(thresh*0.30));
+  const excess = Math.max(0, effTh + (p.expPractice||0) - thresh);
+  if (p.grade < 3) p.grade++;
+  else if (p.tier < 5) { p.tier++; p.grade = 0; }
+  p.expTheory = 0; p.expPractice = excess; p.expLowTier = 0;
+  addLog('Thăng bậc nghề', `${PROF_LIST.find(x=>x.key===p.key)?.name} thăng lên ${TIER_NAMES[p.tier]} ${GRADE_NAMES[p.grade]} (bảo lưu ${excess} EXP dư).`);
+  touchChar(); VFX.sound('breakthrough'); VFX.goldBurst('THĂNG BẬC NGHỀ NGHIỆP!', `${PROF_LIST.find(x=>x.key===p.key)?.name} · ${TIER_NAMES[p.tier]} ${GRADE_NAMES[p.grade]}`); render();
+}
+
+// --- TAB 5: TRANG BỊ, HÀNH TRANG, NPC & NHẬT KÝ ---
+function renderTabBag(c, d) {
+  return `
+  <div class="stack">
+    <div class="card">
+      <div class="card-title"><span>🛡 5 Ô Trang Bị Chuẩn (Bước 4 §4.3.3)</span></div>
+      <div class="grid-2">
+        ${EQUIP_SLOTS.map(sl => {
+          const eq = c.equipment[sl.key] || { name:'', bound:'Không', isBound:false, passive:'', durability:'' };
+          return `<div class="item-box" style="margin:0;">
+            <label class="fl">${sl.label}</label>
+            <div class="row" style="margin-bottom:5px;">
+              <input value="${esc(eq.name)}" placeholder="Trống..." style="flex:1;font-weight:700;" onchange="APP.char.equipment.${sl.key}.name=this.value;touchChar()" />
+              <label class="pill-check ${eq.isBound?'checked':''}" style="padding:4px 8px;font-size:11.5px;">
+                <input type="checkbox" ${eq.isBound?'checked':''} onchange="APP.char.equipment.${sl.key}.isBound=this.checked;touchChar();render()" /> Nhận chủ
+              </label>
+            </div>
+            <input value="${esc(eq.passive||'')}" placeholder="Hiệu ứng nội tại / Kích hoạt & Load..." onchange="APP.char.equipment.${sl.key}.passive=this.value;touchChar()" />
+          </div>`;
+        }).join('')}
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        <span>💊 Đan Dược, Tiêu Hao & Hành Trang</span>
+        <div class="row">
+          <span class="badge badge-gold">💎 Linh Thạch:
+            <input type="number" value="${c.spiritStones||0}" style="width:74px;padding:2px 5px;margin-left:4px;" onchange="APP.char.spiritStones=Number(this.value)||0;touchChar()" />
+          </span>
+          <button class="btn-xs btn-jade" onclick="addItem()">+ Thêm vật phẩm</button>
+        </div>
+      </div>
+      ${d.profB.danSpec>0 ? `<div class="muted" style="margin-bottom:8px;color:var(--jade);">✦ Đang áp dụng Bonus Đan sư <strong>+${(d.profB.danSpec*100).toFixed(0)}%</strong> cho đan dược hồi phục!</div>`:''}
+      ${(c.items||[]).map((it,i) => `
+        <div class="between item-box">
+          <div style="flex:1;min-width:200px;">
+            <div class="row" style="margin-bottom:4px;">
+              <input value="${esc(it.name)}" style="width:170px;padding:4px 7px;font-weight:700;" onchange="APP.char.items[${i}].name=this.value;touchChar()" />
+              <select style="width:auto;padding:3px 6px;" onchange="APP.char.items[${i}].group=this.value;touchChar()">
+                ${ITEM_GROUPS.map(g=>`<option ${it.group===g?'selected':''}>${g}</option>`).join('')}
+              </select>
+              <span class="badge">SL: <input type="number" min="0" value="${it.qty}" style="width:48px;padding:1px 4px;margin-left:3px;" onchange="APP.char.items[${i}].qty=Math.max(0,Number(this.value)||0);touchChar();render()" /></span>
+            </div>
+            <input value="${esc(it.effect||'')}" placeholder="Hiệu quả..." onchange="APP.char.items[${i}].effect=this.value;touchChar()" />
+          </div>
+          <div class="row">
+            <button class="btn-sm btn-jade" ${it.qty<=0?'disabled':''} onclick="useItem(${i})">Dùng 1 liều</button>
+            <button class="btn-xs btn-danger" onclick="APP.char.items.splice(${i},1);touchChar();render()">✕</button>
+          </div>
+        </div>
+      `).join('')}
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-title"><span>🤝 Quan Hệ NPC (−100 đến +100)</span>
+          <button class="btn-xs btn-jade" onclick="addNpc()">+ Thêm NPC</button>
+        </div>
+        ${(c.npcs||[]).length===0 ? '<div class="muted">Chưa có hồ sơ NPC.</div>' :
+        c.npcs.map((n,i) => {
+          const t = getNpcTier(n.hc);
+          const pos = ((Math.min(100,Math.max(-100,n.hc||0)) + 100) / 200) * 100;
+          return `<div class="item-box">
+            <div class="between">
+              <input value="${esc(n.name)}" style="flex:1;padding:3px 7px;font-weight:700;" onchange="APP.char.npcs[${i}].name=this.value;touchChar()" />
+              <span class="badge" style="color:${t.color};">${t.label} (${fmtS(n.hc)})</span>
+              <button class="btn-xs btn-danger" onclick="APP.char.npcs.splice(${i},1);touchChar();render()">✕</button>
+            </div>
+            <div class="hc-bar"><div class="hc-marker" style="left:${pos}%;"></div></div>
+            <div class="row" style="gap:5px;margin-top:6px;">
+              <select style="width:auto;padding:3px 6px;" onchange="APP.char.npcs[${i}].factor=Number(this.value);touchChar()">
+                <option value="0.5" ${n.factor===0.5?'selected':''}>Khó tạo thiện cảm (×0,5)</option>
+                <option value="1" ${n.factor===1?'selected':''}>Bình thường (×1,0)</option>
+                <option value="1.5" ${n.factor===1.5?'selected':''}>Dễ tạo thiện cảm (×1,5)</option>
+              </select>
+              <button class="btn-xs" onclick="adjNpcHc(${i},-5)">−5</button>
+              <button class="btn-xs" onclick="adjNpcHc(${i},5)">+5</button>
+              <button class="btn-xs btn-gold" onclick="adjNpcHc(${i},10)">+10</button>
+            </div>
+            <input style="margin-top:5px;" value="${esc(n.note||'')}" placeholder="Cờ quan hệ (ân tình, bí mật, lời hứa)..." onchange="APP.char.npcs[${i}].note=this.value;touchChar()" />
+          </div>`;
+        }).join('')}
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span>📜 Nhật Ký Phiên Chơi</span>
+          <div class="row">
+            <button class="btn-xs" onclick="addManualLog()">+ Ghi chú</button>
+            <button class="btn-xs btn-danger" onclick="APP.char.logs=[];touchChar();render()">Xóa bớt</button>
+          </div>
+        </div>
+        <div style="max-height:360px;overflow-y:auto;">
+          ${(c.logs||[]).map(l => `
+            <div style="padding:6px 0;border-bottom:1px solid var(--border);font-size:12.5px;">
+              <span class="badge badge-gold">${esc(l.type)}</span> <span class="muted">${esc(l.time)}</span>
+              <div style="margin-top:2px;">${esc(l.msg)}</div>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+    </div>
+  </div>`;
+}
+function addItem() { APP.char.items.push({id:uid(),name:'Đan dược / Vật phẩm mới',group:'Bổ dưỡng',qty:1,dose:1,healType:'hp_flat',healVal:10,isPill:true,effect:'Hồi 10 HP'}); touchChar(); render(); }
+function useItem(i) {
+  const c = APP.char, d = computeDerived(c), it = c.items[i];
+  if (!it || it.qty <= 0) return;
+  it.qty--;
+  const danMult = it.isPill ? (1 + d.profB.danSpec) : 1;
+  let note = `Dùng ${it.name}`;
+  if (it.healType === 'mp_pct') {
+    const add = Math.max(1, Math.floor((d.mpMax * (it.healVal/100)) * danMult));
+    c.resources.mp = Math.min(d.mpMax, c.resources.mp + add);
+    note += ` (+${add} MP)`; VFX.float(`+${add} MP`, 'var(--mp)');
+  } else if (it.healType === 'hp_flat') {
+    const add = Math.max(1, Math.floor(it.healVal * danMult));
+    c.resources.hp = Math.min(d.hpMax, c.resources.hp + add);
+    note += ` (+${add} HP)`; VFX.float(`+${add} HP`, 'var(--hp)');
+  }
+  addLog('Vật phẩm', note + '.'); touchChar(); VFX.sound('heal'); render();
+}
+function addNpc() { APP.char.npcs.push({id:uid(),name:'NPC mới',hc:0,factor:1.0,note:''}); touchChar(); render(); }
+function adjNpcHc(i, baseDelta) {
+  const n = APP.char.npcs[i];
+  const d = Math.round(baseDelta * (n.factor || 1));
+  n.hc = Math.min(100, Math.max(-100, (n.hc||0) + d));
+  addLog('Hảo Cảm', `${n.name}: ${fmtS(d)} HC (hiện ${fmtS(n.hc)}).`);
+  touchChar(); VFX.float(`${fmtS(d)} HC`, d>=0?'var(--jade)':'var(--danger)'); render();
+}
+function addManualLog() {
+  const t = prompt('Ghi chú diễn biến mới:'); if (!t) return;
+  addLog('Ghi chú', t); touchChar(); render();
+}
+
+// ============================================================
+// 10. MODALS (QUẺ BÀN, CHỈNH TÀI NGUYÊN, CÀI ĐẶT, XUNG ĐỘT)
+// ============================================================
+let activeModal = null;
+function closeModal() { APP.dice.open = false; activeModal = null; renderModal(); }
+
+function openQuickResModal(key) { activeModal = { type:'res', key }; renderModal(); }
+function openSettingsModal() { activeModal = { type:'settings' }; renderModal(); }
+function openConflictModal(serverUpdatedAt, serverData) { activeModal = { type:'conflict', serverUpdatedAt, serverData }; renderModal(); }
+
+function renderModal() {
+  const root = document.getElementById('modalRoot'); if (!root) return;
+  if (APP.dice.open) {
+    const d = APP.dice, l = d.last;
+    const stageCls = d.rolling ? 'rolling' : (l?.nat20 ? 'nat20' : (l?.nat1 ? 'nat1' : ''));
+    root.innerHTML = `
+    <div class="modal-backdrop" onclick="if(event.target===this)closeModal()">
+      <div class="modal-box">
+        <div class="between" style="margin-bottom:8px;">
+          <strong class="font-serif" style="font-size:17px;color:var(--gold);">☯ ${esc(d.title)}</strong>
+          <button class="btn-xs" onclick="closeModal()">✕ Đóng</button>
+        </div>
+        <div class="dice-stage ${stageCls}" id="diceStage">
+          <svg class="dice-svg" viewBox="0 0 210 210">
+            <g class="ring-outer">
+              <circle cx="105" cy="105" r="98" fill="none" stroke="var(--gold)" stroke-width="1.6" stroke-dasharray="6 5" opacity="0.75"/>
+              <circle cx="105" cy="105" r="85" fill="none" stroke="var(--jade)" stroke-width="1.2" opacity="0.6"/>
+              ${Array.from({length:8},(_,k)=>`<line x1="105" y1="8" x2="105" y2="20" stroke="var(--gold)" stroke-width="2" transform="rotate(${k*45} 105 105)"/>`).join('')}
+            </g>
+            <g class="ring-inner">
+              <polygon points="105,28 171,66 171,144 105,182 39,144 39,66" fill="var(--gold-bg)" stroke="var(--gold)" stroke-width="1.5" opacity="0.8"/>
+              <circle cx="105" cy="105" r="46" fill="var(--surface-solid)" stroke="var(--border-strong)" stroke-width="2"/>
+            </g>
+          </svg>
+          <div class="dice-core-num font-serif" id="diceCoreNum">${l ? l.total : '?'}</div>
+        </div>
+
+        <div class="grid-3" style="gap:7px;margin-bottom:10px;">
+          <div><label class="fl">Xúc xắc</label>
+            <select onchange="const p=this.value.split('d');APP.dice.count=Number(p[0]);APP.dice.sides=Number(p[1]);">
+              ${['1d20','1d100','1d6','2d6','1d8','2d8','1d10','1d12','1d4'].map(x=>`<option value="${x}" ${`${d.count}d${d.sides}`===x?'selected':''}>${x}</option>`).join('')}
+            </select>
+          </div>
+          <div><label class="fl">Chỉ số</label>
+            <select onchange="APP.dice.statKey=this.value">
+              <option value="">Không cộng</option>
+              ${STATS.map(s=>`<option value="${s.key}" ${d.statKey===s.key?'selected':''}>${s.name} (${APP.char?fmtS(mod(APP.char.stats[s.key])):''})</option>`).join('')}
+            </select>
+          </div>
+          <div><label class="fl">Bổ trợ thêm</label><input type="number" value="${d.extra||0}" onchange="APP.dice.extra=Number(this.value)||0" /></div>
+        </div>
+
+        <button class="btn-gold" style="width:100%;padding:11px;font-size:15px;" onclick="executeDiceRoll()" ${d.rolling?'disabled':''}>
+          ${d.rolling ? '⟳ Đang xoay Thiên Cơ...' : '✦ Gieo Quẻ Ngay!'}
+        </button>
+
+        ${l ? `
+        <div class="item-box" style="margin-top:11px;margin-bottom:0;">
+          <div class="between">
+            <strong>Kết quả: ${l.total} ${l.nat20?'🌟 NATURAL 20!':l.nat1?'💀 NATURAL 1!':''}</strong>
+            <span class="badge badge-gold">Mã: ${l.seal}</span>
+          </div>
+          <div class="muted" style="margin-top:4px;">Công thức: ${l.fStr} · Mặt gieo: [${l.rolls.join(', ')}] · Bổ chính: ${fmtS(l.totalMod)} ${d.dc?`· vs DC ${d.dc} (${l.total>=d.dc?'ĐẠT':'HỤT'})`:''}</div>
+          <button class="btn-xs" style="margin-top:7px;" onclick="navigator.clipboard?.writeText('${esc(`${APP.char?.name||'Tu sĩ'} | ${d.title}: ${l.fStr} = ${l.total} [${l.rolls.join(',')}] | Niêm phong: ${l.seal}`)}');VFX.toast('Đã chép kết quả kèm mã niêm phong gửi GM!','jade')">📋 Chép kết quả gửi GM</button>
+        </div>`:''}
+      </div>
+    </div>`;
+    return;
+  }
+
+  if (!activeModal) { root.innerHTML = ''; return; }
+
+  if (activeModal.type === 'res') {
+    const k = activeModal.key, c = APP.char, d = computeDerived(c);
+    const maxV = d[k+'Max'], curV = c.resources[k];
+    root.innerHTML = `
+    <div class="modal-backdrop" onclick="if(event.target===this)closeModal()">
+      <div class="modal-box" style="max-width:400px;">
+        <div class="between" style="margin-bottom:10px;">
+          <strong style="color:var(--${k});font-size:16px;">Điều chỉnh ${k.toUpperCase()} (${curV} / ${maxV})</strong>
+          <button class="btn-xs" onclick="closeModal()">✕</button>
+        </div>
+        <div class="row" style="justify-content:center;margin-bottom:12px;">
+          ${[-10,-5,-1,1,5,10].map(v=>`<button class="btn-sm ${v<0?'btn-danger':'btn-jade'}" onclick="adjRes('${k}',${v})">${fmtS(v)}</button>`).join('')}
+        </div>
+        <div class="row">
+          <input id="directResVal" type="number" value="${curV}" style="flex:1;" />
+          <button class="btn-gold btn-sm" onclick="APP.char.resources.${k}=Math.max(0,Math.min(${maxV},Number(document.getElementById('directResVal').value)||0));touchChar();closeModal();render()">Đặt giá trị</button>
+          <button class="btn-jade btn-sm" onclick="APP.char.resources.${k}=${maxV};touchChar();VFX.sound('heal');closeModal();render()">Hồi đầy</button>
+        </div>
+      </div>
+    </div>`;
+  } else if (activeModal.type === 'settings') {
+    const shareUrl = `${location.origin}${location.pathname}?api=${encodeURIComponent(APP.settings.apiUrl||'')}&code=${encodeURIComponent(APP.char?.code||'')}`;
+    root.innerHTML = `
+    <div class="modal-backdrop" onclick="if(event.target===this)closeModal()">
+      <div class="modal-box">
+        <div class="between" style="margin-bottom:10px;">
+          <strong class="font-serif" style="color:var(--gold);font-size:17px;">⚙ Cài Đặt, Đồng Bộ & Sao Lưu</strong>
+          <button class="btn-xs" onclick="closeModal()">✕</button>
+        </div>
+        <div class="stack">
+          <div>
+            <label class="fl">Mã Nhân Vật Bí Mật</label>
+            <input value="${esc(APP.char?.code||'')}" onchange="APP.char.code=this.value.trim();saveCharLocal();render()" />
+          </div>
+          <div>
+            <label class="fl">Link Apps Script của GM (/exec)</label>
+            <input id="setApiUrl" value="${esc(APP.settings.apiUrl||'')}" placeholder="https://script.google.com/macros/s/.../exec" />
+          </div>
+          <div class="row">
+            <button class="btn-gold btn-sm" onclick="APP.settings.apiUrl=document.getElementById('setApiUrl').value.trim();saveSettings();syncToCloud(false,false)">☁ Lưu Link & Đồng Bộ Ngay</button>
+            <button class="btn-sm" onclick="navigator.clipboard?.writeText('${esc(shareUrl)}');VFX.toast('Đã chép link 1 chạm cho nhân vật này!','jade')">🔗 Chép Link Mở Nhanh</button>
+          </div>
+          <div class="divider"></div>
+          <div class="row">
+            <label class="pill-check ${APP.settings.particlesOn?'checked':''}">
+              <input type="checkbox" ${APP.settings.particlesOn?'checked':''} onchange="APP.settings.particlesOn=this.checked;saveSettings();renderModal()" /> Hạt linh khí bay nền
+            </label>
+            <button class="btn-sm" onclick="exportJsonBackup()">⬇ Xuất JSON dự phòng</button>
+            <button class="btn-sm" onclick="document.getElementById('impJson').click()">⬆ Nhập JSON</button>
+            <input id="impJson" type="file" accept=".json" style="display:none;" onchange="importJsonBackup(event)" />
+          </div>
+          <div class="divider"></div>
+          <button class="btn-sm" onclick="closeModal();APP.view='entry';render()">⇄ Đổi Nhân Vật / Về Màn Hình Chính</button>
+        </div>
+      </div>
+    </div>`;
+  } else if (activeModal.type === 'conflict') {
+    const dt = new Date(activeModal.serverUpdatedAt).toLocaleString('vi-VN');
+    root.innerHTML = `
+    <div class="modal-backdrop">
+      <div class="modal-box">
+        <strong style="color:var(--danger);font-size:16px;">⚠ Phát Hiện Xung Đột Phiên Bản Lưu</strong>
+        <p class="muted" style="margin:8px 0 14px;">Bản lưu trên Google Sheet của GM mới hơn bản trên thiết bị này (cập nhật lúc <strong>${dt}</strong>). Bạn muốn xử lý thế nào?</p>
+        <div class="row">
+          <button class="btn-jade" style="flex:1;" onclick="APP.char=activeModal.serverData;APP.char.baseUpdatedAt=activeModal.serverUpdatedAt;saveCharLocal();closeModal();VFX.toast('Đã tải bản mới nhất từ mây!','jade');render()">☁ Tải bản mới từ mây về</button>
+          <button class="btn-danger" style="flex:1;" onclick="closeModal();syncToCloud(true,false)">⬆ Ghi đè bằng bản máy này</button>
+        </div>
+      </div>
+    </div>`;
+  }
+}
+
+function adjRes(k, delta) {
+  const c = APP.char, d = computeDerived(c);
+  c.resources[k] = Math.max(0, Math.min(d[k+'Max'], (c.resources[k]||0) + delta));
+  touchChar(); VFX.float(`${fmtS(delta)} ${k.toUpperCase()}`, `var(--${k})`);
+  render();
+}
+function exportJsonBackup() {
+  const blob = new Blob([JSON.stringify(APP.char, null, 2)], { type:'application/json' });
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
+  a.download = `${APP.char.code || 'TDVT'}.json`; a.click();
+}
+function importJsonBackup(e) {
+  const f = e.target.files?.[0]; if (!f) return;
+  const r = new FileReader();
+  r.onload = () => {
+    try {
+      const obj = JSON.parse(r.result);
+      APP.char = obj; saveCharLocal(obj); closeModal(); VFX.toast('Đã khôi phục hồ sơ từ file JSON!', 'jade'); render();
+    } catch(err) { VFX.toast('File JSON không hợp lệ!', 'danger'); }
+  };
+  r.readAsText(f);
+}
+
+// ============================================================
+// 11. KHỞI ĐỘNG ỨNG DỤNG & ĐỌC THAM SỐ LINK 1 CHẠM
+// ============================================================
+(async function init() {
+  loadSettings();
+  VFX.initCanvas();
+  const params = new URLSearchParams(location.search);
+  const pApi = params.get('api'), pCode = params.get('code');
+  if (pApi) { APP.settings.apiUrl = pApi; saveSettings(); }
+  if (pCode) {
+    const local = loadCharLocal(pCode);
+    const cloud = APP.settings.apiUrl ? await loadFromCloud(pCode, true) : null;
+    if (cloud && (!local || (cloud.updatedAt||0) >= (local.updatedAt||0))) {
+      APP.char = cloud; saveCharLocal(cloud); APP.view = 'sheet';
+    } else if (local) {
+      APP.char = local; APP.view = 'sheet';
+    }
+  }
+  render();
+})();
+</script>
+</body>
+</html>
